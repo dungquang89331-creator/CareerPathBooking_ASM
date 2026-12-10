@@ -1,7 +1,10 @@
-name: CareerPathBooking Automation
+name: CareerPathBooking_ASM
 on:
   push:
+    branches:
+      [master]
   pull_request:
+    branches:[master]
   workflow_dispatch:
     inputs:
       suite:
@@ -22,7 +25,7 @@ jobs:
     env:
       DB_URL: 'jdbc:sqlserver://127.0.0.1:1433;databaseName=CareerPathBooking_ASM_TEST;encrypt=true;trustServerCertificate=true'
       DB_USER: sa
-      DB_PASSWORD: 'CI_Only_Test_2026!'
+      DB_PASSWORD: '1234'
       SPRING_PROFILES_ACTIVE: local-demo
       RUN_SQL_INTEGRATION_TEST: 'true'
       MAIL_ENABLED: 'false'
