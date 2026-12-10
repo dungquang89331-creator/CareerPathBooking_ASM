@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="02 - Selenium LoginUITest" type="TestNG" factoryName="TestNG">
+    <module name="careerpath-ui-tests" />
+    <option name="TEST_OBJECT" value="CLASS" />
+    <option name="MAIN_CLASS_NAME" value="poly.edu.careerpath.ui.tests.LoginUITest" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/automation-ui" />
+    <option name="VM_PARAMETERS" value="-Dui.headless=false -Dui.baseUrl=http://127.0.0.1:8081" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

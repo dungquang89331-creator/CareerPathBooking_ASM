@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="01 - Website CareerPathBooking" type="Application" factoryName="Application">
+    <envs><env name="SPRING_PROFILES_ACTIVE" value="local-demo"/><env name="MAIL_ENABLED" value="false"/><env name="ZALO_ENABLED" value="false"/><env name="REMINDER_ENABLED" value="false"/></envs>
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8081" />
+    <option name="MAIN_CLASS_NAME" value="poly.edu.careerpath.CareerPathApplication" />
+    <module name="CareerPathBooking" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2"><option name="Make" enabled="true"/></method>
+  </configuration>
+</component>

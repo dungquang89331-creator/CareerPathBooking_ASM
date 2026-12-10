@@ -1,0 +1,75 @@
+/* CareerPath – account actions, loaded after Galaxy Glass. */
+.site-nav .nav-flex { flex-wrap: wrap; }
+.site-nav .nav-actions { min-width: 0; flex-wrap: wrap; }
+.site-nav .account-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-width: 0;
+    max-width: 100%;
+}
+.site-nav .account-menu > .nav-user {
+    display: inline-block;
+    max-width: 155px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 10px;
+    background: rgba(255,255,255,.09);
+    font-size: 11px;
+    line-height: 20px;
+}
+.site-nav .account-menu > form { display: inline-flex; margin: 0; }
+.site-nav .account-menu > a,
+.site-nav .account-menu > form > .link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 10px;
+    background: linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.07));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.28), 0 4px 12px rgba(0,0,0,.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .2s, box-shadow .2s, border-color .2s, transform .2s;
+}
+.site-nav .account-menu > a[href*='/admin/dashboard'],
+.site-nav .account-menu > a[href*='/consultant/schedule'],
+.site-nav .account-menu > a[href*='/booking/list'] {
+    background: var(--gg-btn,linear-gradient(120deg,#0756b5,#0874b6));
+}
+:root[data-theme='premium'] .site-nav .account-menu > a:is([href*='/admin/dashboard'],[href*='/consultant/schedule'],[href*='/booking/list']) { color: #06263a; }
+.site-nav .account-menu > form > .link-btn {
+    background: linear-gradient(145deg,#9f2447,#771b36);
+    border-color: #ffb5c5;
+    color: #fff;
+}
+@media (hover:hover) and (pointer:fine) {
+    .site-nav .account-menu > a:hover,
+    .site-nav .account-menu > form > .link-btn:hover {
+        border-color: #fff;
+        box-shadow: 0 0 13px var(--cp-glow,rgba(56,189,248,.45)), inset 0 1px 2px #ffffff66;
+        transform: translateY(-1px);
+    }
+    .site-nav .account-menu > form > .link-btn:hover { background: #a72a49; }
+}
+.site-nav .account-menu > a:focus-visible,
+.site-nav .account-menu > form > .link-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.site-nav .account-menu > a:active,
+.site-nav .account-menu > form > .link-btn:active { transform: translateY(0); }
+@media (max-width: 650px) {
+    .site-nav .account-menu { flex: 1 1 100%; justify-content: center; }
+    .site-nav .account-menu > .nav-user { max-width: 100%; }
+    .site-nav .account-menu > a,
+    .site-nav .account-menu > form > .link-btn { min-height: 44px; padding: 8px 10px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .site-nav .account-menu > a,
+    .site-nav .account-menu > form > .link-btn { transition: none; transform: none; }
+}

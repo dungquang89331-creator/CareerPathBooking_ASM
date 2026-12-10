@@ -1,0 +1,180 @@
+/* Cart and checkout use the same outer edges, column gap and inset. */
+.booking-flow {
+  --flow-gap:clamp(14px,1.6vw,22px);
+  --flow-pad:clamp(16px,2vw,26px);
+  --flow-radius:18px;
+}
+.booking-flow :is(.booking-view,.alert-wrap) {
+  width:min(1140px,calc(100% - 64px));max-width:none;padding-inline:0;
+}
+.booking-flow .booking-view {padding-block:clamp(16px,1.4vw,20px) 40px}
+html:root[data-theme] .booking-view :is(.booking-head,.cart-card,.order-summary,.form-card,.empty-state) {
+  padding:var(--flow-pad);border:1px solid var(--gg-edge);border-radius:var(--flow-radius);
+  background-color:rgba(var(--gg-tint),.91);color:var(--gg-ink);
+  box-shadow:inset 0 0 0 1px #ffffff73,0 0 0 1px #12365419,0 8px 24px #0e294526;
+  -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);
+}
+html:root[data-theme] body.booking-flow .booking-view > .page-head.booking-head {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:0 0 var(--flow-gap);padding:clamp(14px,1.2vw,18px) var(--flow-pad);
+  background:linear-gradient(108deg,rgba(var(--gg-tint),.91),rgba(var(--gg-tint),.66));
+}
+.booking-head > div {min-width:0}
+.booking-view .booking-head h1 {margin:0;font-size:clamp(1.5rem,2.45vw,2.125rem)}
+.booking-view .booking-head p {margin:6px 0 0;font-size:.95rem;line-height:1.55}
+.booking-steps {display:flex;align-items:center;gap:12px;padding:0;margin:0;list-style:none;color:var(--gg-muted)}
+.booking-steps li {display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:600}
+.booking-steps li+li::before {content:"";width:clamp(18px,2.6vw,38px);height:2px;background:var(--ui-border);margin-right:3px}
+.booking-steps span {
+  display:grid;place-items:center;width:30px;height:30px;margin:0;border:1px solid var(--ui-border);
+  background:#ffffffd9;border-radius:50%;font-weight:700;font-size:.875rem;
+}
+.booking-steps [aria-current],.booking-steps .done {color:var(--gg-link)}
+.booking-steps [aria-current] span {background:var(--gg-link);border-color:var(--gg-link);color:#fff;box-shadow:0 0 0 4px var(--cp-edge)}
+.booking-view :is(.cart-layout,.checkout-layout) {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,33%);align-items:start;gap:var(--flow-gap);
+}
+.booking-view .cart-items {grid-template-columns:minmax(0,1fr);gap:var(--flow-gap)}
+.booking-view .cart-card {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;align-items:stretch;
+}
+.booking-view .cart-heading {
+  display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:16px;
+  margin:0;padding-bottom:18px;border-bottom:1px solid var(--ui-rule);
+}
+.cart-card > :is(.cart-heading,.notice,.field-error),.cart-card .cart-fields {grid-column:1/-1}
+.booking-view .cart-heading img {width:100%;height:76px;object-fit:cover;border-radius:12px;border:1px solid #ffffffce;box-shadow:0 2px 6px #172e4c26}
+.cart-description {min-width:0}
+.cart-heading .eyebrow {display:block;font-size:.71rem;letter-spacing:.075em;overflow-wrap:anywhere}
+.cart-heading h2 {font-size:clamp(1.08rem,1.5vw,1.32rem);margin:4px 0;text-wrap:pretty}
+.session-meta {font-size:.875rem;color:var(--gg-muted)}
+.booking-view .cart-heading .price {font-size:1.12rem;font-weight:700;letter-spacing:0;text-align:right}
+.booking-view :is(.price,.summary-line strong) {font-variant-numeric:tabular-nums;white-space:nowrap}
+.booking-view .cart-heading .price {white-space:normal;overflow-wrap:anywhere;max-width:15rem}
+/* Both POST forms keep their own CSRF token. Flatten only the edit form's box
+   so its submit button and the independent removal button share a grid row. */
+.booking-view .cart-edit {display:contents}
+.booking-view .cart-fields {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px;
+}
+.cart-fields :is(.expert-field,.schedule-note) {grid-column:1/-1}
+.booking-view .cart-fields label {min-width:0}
+.booking-view .cart-row-actions {grid-column:auto}
+.booking-view :is(.cart-row-actions,.remove-session) {margin:0;min-width:0}
+.booking-view :is(.cart-row-actions,.remove-session) .btn {height:100%}
+.booking-view .cart-fields .schedule-note {
+  padding:9px 12px;background:#fff8df;color:#664817;border:1px solid #dec486;border-radius:9px;
+  font-size:.845rem;line-height:1.5;
+}
+html:root[data-theme] .booking-view :is(select,input:not([type=hidden],[type=checkbox],[type=radio]),textarea) {
+  display:block;width:100%;min-height:48px;border-radius:10px;background-color:#ffffffed;
+  border-color:var(--ui-border);color:var(--gg-ink);padding:11px 13px;
+}
+@supports (appearance:base-select) {
+  html:root[data-theme] .booking-view select.wrap-select {display:flex}
+}
+html:root[data-theme] .booking-view :is(select,input,textarea):is(:focus,:hover) {border-color:var(--gg-link)}
+.booking-view input[type=date] {min-width:0;appearance:auto}
+.booking-view input[type=date]::-webkit-calendar-picker-indicator {cursor:pointer;width:19px;height:19px;margin:0}
+.booking-view input[type=date]::-webkit-date-and-time-value {text-align:left;min-height:1.45em}
+.booking-view .btn {min-height:46px;font-size:.96rem;padding:10px 15px}
+html:root[data-theme] .booking-view .save-session {border-color:var(--gg-link);background:linear-gradient(#fff,var(--ui-tint))}
+.booking-view .order-summary {position:static;min-width:0}
+@media (min-width:901px) and (min-height:690px) {
+  .cart-layout .order-summary {position:sticky;top:96px}
+}
+.booking-view .order-summary h2 {
+  display:flex;align-items:center;gap:10px;margin:0;font-size:1.27rem;padding-bottom:11px;
+  border-bottom:1px solid var(--ui-rule);
+}
+.order-summary h2 .flow-icon {color:var(--gg-link)}
+.booking-view .summary-line {gap:6px 14px;flex-wrap:wrap;padding:10px 0;border:0;font-size:.95rem}
+.booking-view .summary-line strong {margin-left:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.booking-view .summary-line.total {
+  padding:9px 13px;border:1px solid var(--ui-rule);border-radius:12px;
+  background:var(--ui-tint);font-weight:600;
+}
+.booking-view .summary-line.total strong {font-size:clamp(1.16rem,1.55vw,1.4rem);letter-spacing:-.015em}
+.booking-view .order-summary :is(.hint,.cp-saving,.checkout-item p) {font-size:.9rem;line-height:1.55;text-wrap:pretty}
+.booking-view .order-summary .hint {margin:11px 0 13px}
+.booking-view .order-summary .cp-saving {color:var(--gg-link);margin:0 0 14px}
+.booking-view .summary-actions {display:grid;gap:10px}
+.booking-view .summary-actions form {margin:0}
+.booking-view .checkout-item {padding:15px 0;border-bottom:1px solid var(--ui-rule)}
+.booking-view .checkout-item h3 {font-size:1rem;margin:0 0 7px}
+.booking-view .checkout-item p {margin:3px 0}
+.booking-view .checkout-item + :is(.total,.cp-saving) {margin-top:16px}
+.booking-view .empty-state h2 {font-size:1.4rem}
+/* Align the lower action row with the summary when there is just one session.
+   Multi-session carts retain a separate, scrollable list and a sticky summary. */
+@media (min-width:901px) {
+  .booking-view .cart-layout:has(.cart-card:only-child) {align-items:stretch}
+  .cart-layout:has(.cart-card:only-child) .order-summary {position:static;display:flex;flex-direction:column}
+  .cart-layout:has(.cart-card:only-child) .summary-actions {margin-top:auto}
+  .cart-items > .cart-card:only-child:has(.cart-edit) {grid-template-rows:auto 1fr auto}
+  .cart-items > .cart-card:only-child .cart-fields {align-content:center}
+}
+.booking-tools {display:contents}
+@media (min-width:1351px) and (max-width:1880px) {
+  /* The wide music strip cannot fit in the desktop margin. Keep its small
+     launcher fixed when collapsed and place the full strip below the form. */
+  .booking-tools .cp-music:has(.cp-music-mini:not([hidden])) {
+    position:relative;inset:auto;margin:-18px auto 24px;width:1140px;max-width:100%;
+  }
+}
+
+@media (max-width:1350px) {
+  /* Reserve a row for the two launchers instead of covering a field or action.
+     Open panels still float and keep their original close and keyboard controls. */
+  .booking-flow .booking-tools {
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    width:min(1140px,calc(100% - 36px));margin:0 auto 20px;min-height:72px;
+  }
+  .booking-tools .cp-music:has(.cp-music-panel[hidden]),
+  .booking-tools .cp-chat:has(.cp-chat-panel[hidden]) {position:relative;inset:auto}
+  .booking-tools .cp-chat {margin-left:auto}
+  .booking-tools .cp-music:has(.cp-music-panel[hidden]) {min-width:0;max-width:calc(100% - 86px)}
+  .booking-tools .cp-music-mini {max-width:100%}
+  html body.booking-flow:has(.booking-tools) > .site-footer {padding-bottom:16px}
+  .booking-flow .booking-view {padding-bottom:22px}
+}
+@media (max-width:1040px) {
+  .booking-view .cart-heading {grid-template-columns:80px minmax(0,1fr);gap:5px 14px}
+  .booking-view .cart-heading img {grid-row:1/3}
+  .booking-view .cart-heading .price {grid-column:2;text-align:left;max-width:none}
+}
+@media (max-width:900px) {
+  .booking-flow :is(.booking-view,.alert-wrap) {width:min(760px,calc(100% - 36px))}
+  .booking-view :is(.cart-layout,.checkout-layout) {grid-template-columns:minmax(0,1fr)}
+  .booking-view .booking-head {align-items:flex-start;flex-direction:column}
+  .booking-steps {padding-left:3px}
+}
+@media (max-width:600px) {
+  .booking-flow {--flow-radius:15px}
+  .booking-flow :is(.booking-view,.alert-wrap) {width:calc(100% - 24px)}
+  .booking-view .cart-card {gap:15px 10px}
+  .booking-view .cart-heading {grid-template-columns:68px minmax(0,1fr);gap:5px 12px;padding-bottom:14px}
+  .booking-view .cart-heading img {height:68px;align-self:start}
+  .booking-view .cart-heading .price {font-size:1rem}
+  .booking-view .cart-heading .eyebrow {font-size:.66rem}
+  .booking-view .cart-fields {gap:12px}
+  .booking-view .booking-steps {align-self:center}
+  .booking-tools .cp-music:has(.cp-music-panel[hidden]) {max-width:calc(100% - 76px)}
+  .booking-tools .cp-music-meta {overflow:visible}
+  .booking-tools .cp-music-meta :is(span,strong) {white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .booking-tools .cp-music-mini {grid-template-columns:28px minmax(0,1fr) 38px 34px}
+  .booking-tools .cp-music-mini-wave {display:none}
+  .booking-view .cart-card .btn {font-size:.9rem;padding:10px 8px;gap:6px}
+  .booking-view .booking-head p {font-size:.91rem}
+  .booking-steps {gap:8px}
+  .booking-steps li {font-size:.83rem;gap:7px}
+  .booking-steps span {width:26px;height:26px}
+}
+@media (max-width:460px) {
+  .booking-view .cart-fields {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:374px) {
+  .booking-view .cart-card {grid-template-columns:minmax(0,1fr)}
+  .booking-view .cart-heading {grid-template-columns:56px minmax(0,1fr)}
+  .booking-view .cart-heading img {height:56px}
+}

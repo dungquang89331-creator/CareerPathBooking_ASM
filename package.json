@@ -1,0 +1,11 @@
+{
+  "name": "careerpath-soundscape-tests",
+  "private": true,
+  "scripts": {
+    "test:booking-ui": "playwright test src/test/browser/booking-layout.spec.js",
+    "test:music": "playwright test src/test/browser/soundscape.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

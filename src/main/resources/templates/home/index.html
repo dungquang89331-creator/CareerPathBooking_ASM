@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trang chủ')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<main class="container main-view">
+  <section class="hero reveal">
+    <div class="hero-copy">
+      <div class="eyebrow orange-tag">✦ <span th:text="#{hero.badge}">KẾT NỐI SINH VIÊN</span></div>
+      <h1 th:text="#{hero.title}">Định hướng đúng. Tương lai sáng.</h1>
+      <p class="hero-lead" th:text="#{hero.subtitle}">Tư vấn hướng nghiệp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-large" th:href="@{/consultation/list}"><span th:text="#{hero.cta}">Khám phá</span><span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" th:href="@{/home/about}">Tìm hiểu thêm ↗</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatar-stack"><span>H</span><span>M</span><span>H</span><span>D</span><span>T</span><span>N</span></div>
+        <p>Đồng hành cùng sinh viên, hỗ trợ lựa chọn tốt hơn</p>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img th:src="@{/images/hero.svg}" alt="Minh họa sinh viên và cố vấn nghề nghiệp">
+      <div class="hero-float one">✧ Career roadmap</div>
+      <div class="hero-float two">✓ Tư vấn 1:1</div>
+    </div>
+  </section>
+  <section class="stats-strip reveal">
+    <div><strong th:text="${totalPackages} + '+'">12+</strong><span>Gói tư vấn</span></div>
+    <div><strong th:text="${totalBookings} + '+'">0+</strong><span>Lượt đặt lịch</span></div>
+    <div><strong th:text="${activeExpertCount} + '+'">4+</strong><span>Chuyên viên đang hoạt động</span></div>
+    <div><strong>VI / EN</strong><span>Trải nghiệm song ngữ</span></div>
+  </section>
+  <section class="section reveal">
+    <div class="section-head">
+      <div><span class="eyebrow">OUR SERVICES</span><h2 th:text="#{section.featured}">Gói tư vấn nổi bật</h2><p>Lựa chọn hành trình phù hợp với mục tiêu của bạn.</p></div>
+      <a class="text-link" th:href="@{/consultation/list}">Xem tất cả ↗</a>
+    </div>
+    <div class="package-grid">
+      <article class="package-card" th:each="p : ${featured}">
+        <div class="package-media">
+          <img loading="lazy" th:src="@{${p.image != null and !#strings.isEmpty(p.image) ? p.image : '/images/default-card.svg'}}" alt="Minh họa tư vấn" th:data-fallback="@{/images/default-card.svg}" onerror="this.onerror=null;this.src=this.dataset.fallback">
+          <span class="pill" th:text="${p.category.name}">Category</span>
+        </div>
+        <div class="package-body">
+          <span class="eyebrow" th:text="${p.duration} + ' phút · 1:1'">60 phút</span>
+          <h3 th:text="${p.name}">Name</h3>
+          <p class="clamp-2" th:text="${p.description}">Details</p>
+          <div class="card-bottom">
+            <strong class="price" th:text="${currentRole=='CONSULTANT' ? 0 : #numbers.formatInteger(p.price,1,'POINT')} + ' ₫'">Price</strong>
+            <a class="btn btn-small btn-primary" th:href="@{/consultation/detail/{id}(id=${p.id})}">Xem chi tiết ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="empty-state" th:if="${#lists.isEmpty(featured)}">Chưa có gói tư vấn. Admin có thể thêm từ trang quản trị.</div>
+  </section>
+  <section class="section cp-team" id="consultant-team" aria-labelledby="team-title">
+    <header class="cp-team-head">
+      <span class="cp-team-kicker">PROFESSIONAL CONSULTANT TEAM <span aria-hidden="true">✦</span></span>
+      <h2 id="team-title" th:text="#{team.title}">Đội ngũ chuyên viên đồng hành</h2>
+      <p th:text="#{team.subtitle}">Sáu thành viên – Sáu thế mạnh – Một mục tiêu chung.</p>
+      <span class="cp-team-slogan">SIX MEMBERS · SIX STRENGTHS · ONE VISION</span>
+      <p class="cp-team-note" th:text="#{team.project.note}">Giới thiệu nhóm dự án; lịch tư vấn sử dụng danh sách chuyên viên trong hệ thống.</p>
+    </header>
+    <div class="cp-team-grid">
+      <article class="cp-team-card" th:each="member, memberStat : ${teamMembers}" th:attr="data-member=${member.key}">
+        <div class="cp-team-portrait">
+          <span class="cp-team-index" th:text="${#numbers.formatInteger(memberStat.count,2)}">01</span>
+          <img loading="lazy" decoding="async" width="1086" height="1448"
+               th:src="@{${member.imagePath}}" th:alt="${member.name}"
+               th:data-fallback="@{/images/consultants/default-consultant.svg}">
+          <span class="cp-team-pending" th:if="${!member.portraitAvailable}" th:text="#{team.photo.pending}">Chờ ảnh chân dung</span>
+        </div>
+        <div class="cp-team-info" th:style="${member.name == 'Nguyễn Quang Tú' ? 'container-type:inline-size;' : null}">
+          <h3 th:text="${member.name}">Thành viên</h3>
+          <span class="cp-team-specialty"
+                th:style="${member.name == 'Nguyễn Quang Tú' ? 'display:block; max-width:100%; white-space:nowrap; font-size:13px; font-size:clamp(10px, 3.6cqi, 14px); overflow-x:auto;' : null}"
+                th:text="${#messages.msg(member.specialtyKey)}">Chuyên môn</span>
+          <p th:text="${#messages.msg(member.summaryKey)}">Giới thiệu</p>
+          <details class="cp-team-details" th:with="prefix=${'team.' + member.key + '.profile.'}">
+            <summary th:text="#{team.profile}">Xem hồ sơ</summary>
+            <div class="cp-profile-layout" th:attr="data-close=#{team.profile.close},data-tabs=#{team.profile.tabs}">
+              <aside class="cp-profile-side">
+                <div class="cp-profile-portrait"><img loading="lazy" decoding="async" th:src="@{${member.imagePath}}" th:alt="${member.name}" th:data-fallback="@{/images/consultants/default-consultant.svg}"></div>
+                <h3 th:text="${member.name}">Thành viên</h3>
+                <p class="cp-profile-role" th:text="${#messages.msg(prefix + 'title')}">Chuyên viên</p>
+                <div class="cp-profile-fact"><span aria-hidden="true">◇</span><div><small th:text="#{team.profile.school.label}">Trường học</small><strong th:text="#{team.profile.school}">Cao đẳng FPT Polytechnic</strong></div></div>
+                <div class="cp-profile-fact"><span aria-hidden="true">✦</span><div><small th:text="${#locale.language == 'en' ? 'Experience' : 'Kinh nghiệm'}">Kinh nghiệm</small><strong><span th:text="${#messages.msg(prefix + 'years')}">4</span> <span th:text="#{team.profile.years}">năm</span></strong></div></div>
+              </aside>
+              <div class="cp-profile-content">
+                <section data-profile-panel="overview" th:attr="data-label=#{team.profile.overview}">
+                  <h4 th:text="#{team.profile.bio}">Giới thiệu bản thân</h4>
+                  <p th:text="${#messages.msg(prefix + 'about')}">Giới thiệu</p>
+                  <h4 th:text="#{team.profile.objective}">Mục tiêu phát triển</h4><p th:text="${#messages.msg(prefix + 'objective')}">Mục tiêu</p>
+                  <blockquote><span th:text="#{team.profile.motto}">Phương châm</span><p th:text="${#messages.msg(prefix + 'motto')}">Phương châm</p></blockquote>
+                </section>
+                <section data-profile-panel="education" th:attr="data-label=#{team.profile.education}">
+                  <h4 th:text="#{team.profile.education}">Học vấn</h4>
+                  <p class="cp-profile-school">Cao đẳng FPT Polytechnic</p>
+                  <p th:text="${#locale.language == 'en' ? 'Academic development focuses on practical learning, interdisciplinary thinking and applying knowledge to real-world projects.' : 'Định hướng học tập chú trọng thực hành, tư duy liên ngành và vận dụng kiến thức vào các dự án thực tế.'}">Định hướng học tập chú trọng thực hành, tư duy liên ngành và vận dụng kiến thức vào các dự án thực tế.</p>
+
+                  <h4 th:text="${#locale.language == 'en' ? 'Academic and professional focus' : 'Định hướng học thuật và chuyên môn'}">Định hướng học thuật và chuyên môn</h4>
+                  <p><strong th:text="${#messages.msg(member.specialtyKey)}">Chuyên môn</strong></p>
+                  <ul class="cp-profile-list">
+                    <li th:if="${member.name == 'Nguyễn Quang Tú'}" th:text="${#locale.language == 'en' ? 'Information technology, digital transformation and digital solutions.' : 'Công nghệ thông tin, chuyển đổi số và phát triển giải pháp số.'}">Công nghệ thông tin, chuyển đổi số và phát triển giải pháp số.</li>
+                    <li th:text="${#locale.language == 'en' ? 'Analytical thinking, information research and systematic problem-solving.' : 'Tư duy phân tích, nghiên cứu thông tin và giải quyết vấn đề có hệ thống.'}">Tư duy phân tích, nghiên cứu thông tin và giải quyết vấn đề có hệ thống.</li>
+                    <li th:text="${#locale.language == 'en' ? 'Project management, professional communication and teamwork.' : 'Quản lý dự án, giao tiếp chuyên nghiệp và phối hợp làm việc nhóm.'}">Quản lý dự án, giao tiếp chuyên nghiệp và phối hợp làm việc nhóm.</li>
+                    <li th:text="${#locale.language == 'en' ? 'Independent learning, digital literacy and continuous professional development.' : 'Tự học, năng lực số và phát triển chuyên môn liên tục.'}">Tự học, năng lực số và phát triển chuyên môn liên tục.</li>
+                  </ul>
+
+                  <h4 th:text="${#locale.language == 'en' ? 'Skills development focus' : 'Định hướng phát triển kỹ năng'}">Định hướng phát triển kỹ năng</h4>
+                  <ul class="cp-profile-skills">
+                    <li th:each="item : ${#strings.arraySplit(#messages.msg(prefix + 'skills'), '|')}" th:text="${item}">Kỹ năng</li>
+                  </ul>
+                  <h4 th:text="#{team.profile.objective}">Mục tiêu phát triển</h4>
+                  <p th:text="${#messages.msg(prefix + 'objective')}">Mục tiêu</p>
+                  <small th:text="${#locale.language == 'en' ? 'Learning and development goals for the student project; not a record of awarded qualifications.' : 'Nội dung định hướng học tập và phát triển của nhóm dự án, không phải thông tin văn bằng đã được cấp.'}">Nội dung định hướng học tập và phát triển của nhóm dự án, không phải thông tin văn bằng đã được cấp.</small>
+                </section>
+                <section data-profile-panel="experience" th:attr="data-label=${#locale.language == 'en' ? 'Experience' : 'Kinh nghiệm'}">
+                  <h4 th:text="${#locale.language == 'en' ? 'Experience' : 'Kinh nghiệm'}">Kinh nghiệm</h4>
+                  <ul class="cp-profile-list"><li th:each="item : ${#strings.arraySplit(#messages.msg(prefix + 'history'), '|')}" th:text="${item}">Kinh nghiệm</li></ul>
+                  <h4 th:text="${#locale.language == 'en' ? 'Career Development Roadmap' : 'Lộ trình phát triển'}">Lộ trình phát triển</h4>
+                  <ol class="cp-profile-timeline"><li th:each="item : ${#strings.arraySplit(#messages.msg('team.profile.stages'), '|')}" th:text="${item}">Giai đoạn</li></ol>
+                </section>
+                <section data-profile-panel="skills" th:attr="data-label=#{team.profile.skills}">
+                  <h4 th:text="#{team.profile.skills}">Kỹ năng</h4><ul class="cp-profile-skills"><li th:each="item : ${#strings.arraySplit(#messages.msg(prefix + 'skills'), '|')}" th:text="${item}">Kỹ năng</li></ul>
+                </section>
+                <section data-profile-panel="support" th:attr="data-label=#{team.profile.support}">
+                  <h4 th:text="#{team.profile.support}">Lĩnh vực tư vấn</h4><ul class="cp-profile-list"><li th:each="item : ${#strings.arraySplit(#messages.msg(prefix + 'areas'), '|')}" th:text="${item}">Lĩnh vực</li></ul>
+                </section>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+    <div class="cp-team-booking">
+      <div><h3 th:text="#{team.booking.title}">Chuyên viên đang hoạt động trong hệ thống</h3>
+        <p th:text="#{team.booking.note}">Chọn gói tư vấn rồi chọn chuyên viên được phân công và giờ còn trống.</p>
+        <ul class="cp-team-active" th:unless="${#lists.isEmpty(experts)}"><li th:each="e : ${experts}" th:text="${e.fullName}">Chuyên viên</li></ul>
+        <p th:if="${#lists.isEmpty(experts)}" th:text="#{team.booking.empty}">Chưa có chuyên viên hoạt động.</p>
+      </div>
+      <a class="btn btn-primary cp-team-catalog" th:href="@{/consultation/list}" th:text="#{team.booking.link}">Xem gói tư vấn</a>
+    </div>
+  </section>
+  <section class="section reveal" th:if="${!#lists.isEmpty(popular)}">
+    <div class="section-head"><div><span class="eyebrow">MOST POPULAR</span><h2 th:text="#{section.popular}">Được lựa chọn nhiều</h2></div></div>
+    <div class="quick-links"><a th:each="p:${popular}" th:href="@{/consultation/detail/{id}(id=${p.id})}"><span th:text="${p.name}">Session</span><strong th:text="${currentRole=='CONSULTANT' ? 0 : #numbers.formatInteger(p.price,1,'POINT')}+' ₫'">Price</strong><span>↗</span></a></div>
+  </section>
+  <section class="cta-panel reveal">
+    <div><span class="eyebrow">LET'S MAKE YOUR NEXT MOVE</span><h2>Sẵn sàng cho bước tiến tiếp theo?</h2><p>Chọn gói tư vấn phù hợp và bắt đầu hành trình phát triển.</p></div>
+    <a class="btn btn-primary btn-large" th:href="@{/consultation/list}">Bắt đầu ngay ↗</a>
+  </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

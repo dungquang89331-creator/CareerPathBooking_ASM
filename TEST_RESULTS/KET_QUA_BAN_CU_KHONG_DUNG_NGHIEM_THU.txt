@@ -1,0 +1,162 @@
+JDK 21 / Maven 3.9.9 / Surefire
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.571 s -- in poly.edu.careerpath.InputRulesRegressionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in poly.edu.careerpath.AccountPasswordServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in poly.edu.careerpath.SlotConflictTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.931 s -- in poly.edu.careerpath.notification.NotificationServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in poly.edu.careerpath.ProfessionalProfileTest
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 6, Time elapsed: 0.001 s -- in poly.edu.careerpath.DemoLoginSqlIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in poly.edu.careerpath.config.ContactConfigTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.507 s -- in poly.edu.careerpath.service.GeminiServiceTest
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.001 s -- in poly.edu.careerpath.service.AssistantKnowledgeSmokeTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.311 s -- in poly.edu.careerpath.service.AssistantAiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in poly.edu.careerpath.service.LoginRateLimiterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.431 s -- in poly.edu.careerpath.service.PasswordResetRoutesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in poly.edu.careerpath.service.PortalUpgradeTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.827 s -- in poly.edu.careerpath.service.AiDocumentServiceTest
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s -- in poly.edu.careerpath.service.PasswordResetServiceTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in poly.edu.careerpath.service.AiDocumentSqlTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.255 s -- in poly.edu.careerpath.CatalogAssignmentRegressionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in poly.edu.careerpath.TeamRosterTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in poly.edu.careerpath.CheckoutFormValidationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.964 s -- in poly.edu.careerpath.BookingAdminRegressionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in poly.edu.careerpath.LocalOtpSecretTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in poly.edu.careerpath.DemoLoginSeedTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in poly.edu.careerpath.BookingPaymentRegressionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in poly.edu.careerpath.CartBookingTimeRegressionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in poly.edu.careerpath.AuthServiceRegressionTest
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0 s -- in vn.fpt.polytechnic.asmnhom.AsmnhomApplicationTests
+[INFO] Tests run: 172, Failures: 0, Errors: 0, Skipped: 12
+[INFO] BUILD SUCCESS
+
+Chromium / H2 / dữ liệu mẫu
+/auth/login 200 Đăng nhập | CareerPath
+/home/index 200 Trang chủ | CareerPath
+[1366, 'Trang chủ', 'Portal, "Segoe UI", sans-serif']
+default [1366, '15px', '750', 1343.15625]
+elegant [1366, '15px', '750', 1343.15625]
+premium [1366, '15px', '750', 1343.15625]
+mobile 390
+/admin/account/index 200 Quản lý tài khoản | CareerPath
+/account/profile 200 Thông tin cá nhân | CareerPath
+/consultation/list 200 Khám phá gói tư vấn | CareerPath
+/consultation/detail/1 200 Chi tiết gói tư vấn | CareerPath
+http://127.0.0.1:18765/cart/index ORDER SUMMARY
+Tổng quan đặt lịch
+Số gói tư vấn
+1
+Tổng tạm tính
+100.000 ₫
+
+Lịch hẹn sẽ được kiểm tra 
+/booking/checkout 200 Xác nhận đặt lịch | CareerPath
+RESULT http://127.0.0.1:18765/booking/detail/1 Lịch tư vấn / #1
+BOOKING DETAILS
+Lịch tư vấn #1
+
+Ngày tạo: 2026-12-08 · Trạng thái NEW
+
+Thẻ tại quầy
+
+Còn phải trả 100.000 ₫
+
+Thông tin buổi tư vấn
+Hướng nghiệp
+
+Minh · 60 phút
+
+2028-02-10 lúc 09:00
+100.000 ₫
+
+Chưa đánh dấu thanh toán
+
+Hủy lịch tư vấn
+← Quay lại
+/booking/list 200 Lịch tư vấn của tôi | CareerPath
+/admin/booking/detail/1 200 Chi tiết lịch quản trị | CareerPath
+/auth/login 200 Đăng nhập | CareerPath
+/home/index 200 Trang chủ | CareerPath
+[1366, 'Trang chủ', 'Portal, "Segoe UI", sans-serif']
+default [1366, '15px', '750', 1343.15625]
+elegant [1366, '15px', '750', 1343.15625]
+premium [1366, '15px', '750', 1343.15625]
+mobile 390
+/consultation/list 200 Khám phá gói tư vấn | CareerPath
+/consultation/detail/1 200 Chi tiết gói tư vấn | CareerPath
+http://127.0.0.1:18765/cart/index ORDER SUMMARY
+Tổng quan đặt lịch
+Số gói tư vấn
+1
+
+Quyền lợi chuyên viên · Miễn phí toàn bộ buổi tư v
+/booking/checkout 200 Xác nhận đặt lịch | CareerPath
+RESULT http://127.0.0.1:18765/booking/detail/2 Lịch tư vấn / #2
+BOOKING DETAILS
+Lịch tư vấn #2
+
+Ngày tạo: 2026-12-08 · Trạng thái NEW
+
+Miễn phí
+
+Còn phải trả 0 ₫
+
+Thông tin buổi tư vấn
+Hướng nghiệp
+
+Minh · 60 phút
+
+2028-02-11 lúc 09:00
+0 ₫
+
+Miễn phí
+
+Hủy lịch tư vấn
+← Quay lại
+/booking/list 200 Lịch tư vấn của tôi | CareerPath
+/consultant/schedule 200 Lịch làm việc | CareerPath
+/auth/login 200 Đăng nhập | CareerPath
+/home/index 200 Trang chủ | CareerPath
+[1366, 'Trang chủ', 'Portal, "Segoe UI", sans-serif']
+default [1366, '15px', '750', 1343.15625]
+elegant [1366, '15px', '750', 1343.15625]
+premium [1366, '15px', '750', 1343.15625]
+mobile 390
+/consultation/list 200 Khám phá gói tư vấn | CareerPath
+/consultation/detail/1 200 Chi tiết gói tư vấn | CareerPath
+http://127.0.0.1:18765/cart/index ORDER SUMMARY
+Tổng quan đặt lịch
+Số gói tư vấn
+2
+
+Đã giảm 10% cho combo. Giá được kiểm tra lại khi x
+/booking/checkout 200 Xác nhận đặt lịch | CareerPath
+RESULT http://127.0.0.1:18765/booking/detail/3 Lịch tư vấn / #3
+BOOKING DETAILS
+Lịch tư vấn #3
+
+Ngày tạo: 2026-12-08 · Trạng thái NEW
+
+Chuyển khoản VietQR
+
+Còn phải trả 180.000 ₫
+
+Kiểm tra người nhận DO QUI HUNG · BIDV · 8821439506. Nhập số tiền còn phải trả và nội dung CP3.
+
+Quản trị viên đối soát thủ công. Nếu vừa chuyển tiền, hãy chờ xác nhận và tránh chuyển lần nữa.
+
+Thông tin buổi tư vấn
+Hướng nghiệp
+
+Minh · 60 phút
+
+2028-02-12 lúc 09:00
+90.000 ₫
+
+Chưa đánh dấu thanh toán
+
+Hướng nghiệp
+
+
+/booking/list 200 Lịch tư vấn của tôi | CareerPath
+guest add OK
+
+

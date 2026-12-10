@@ -1,0 +1,102 @@
+/* CareerPath themes: isolated visual layer. All booking, authorization and form styles remain intact. */
+:root,
+:root[data-theme="default"] {
+  --cp-bg:#f8faff;--cp-bg-end:#bbd8ff;--cp-surface:#fff;--cp-ink:#182a4c;
+  --cp-soft:#647897;--cp-accent:#147dff;--cp-accent-2:#42b6ff;
+  --cp-edge:rgba(20,125,255,.14);--cp-glow:rgba(20,125,255,.24);
+  --bg:var(--cp-bg);--text:var(--cp-ink);--muted:var(--cp-soft);--orange:var(--cp-accent);
+  --orange2:var(--cp-accent-2);--line:var(--cp-edge);
+}
+:root[data-theme="elegant"] {
+  --cp-bg:#f9f6ff;--cp-bg-end:#d9efff;--cp-surface:#fffaff;--cp-ink:#28294f;
+  --cp-soft:#6c658f;--cp-accent:#7865ed;--cp-accent-2:#df79cd;
+  --cp-edge:rgba(133,97,214,.21);--cp-glow:rgba(161,111,238,.28);
+  --bg:var(--cp-bg);--text:var(--cp-ink);--muted:var(--cp-soft);--orange:var(--cp-accent);
+  --orange2:var(--cp-accent-2);--line:var(--cp-edge);
+}
+:root[data-theme="premium"] {
+  color-scheme:dark;
+  --cp-bg:#071329;--cp-bg-end:#11294a;--cp-surface:#132443;--cp-ink:#ecf7ff;
+  --cp-soft:#b7c9df;--cp-accent:#08e5cf;--cp-accent-2:#39b7ff;
+  --cp-edge:rgba(38,221,232,.24);--cp-glow:rgba(16,231,221,.31);
+  --bg:var(--cp-bg);--text:var(--cp-ink);--muted:var(--cp-soft);--orange:var(--cp-accent);
+  --orange2:var(--cp-accent-2);--line:var(--cp-edge);
+}
+html {scroll-behavior:auto}
+body{background:radial-gradient(circle at 90% 4%,var(--cp-bg-end),transparent 50%),var(--cp-bg);color:var(--cp-ink);transition:background-color .3s,color .3s}
+body:not(.admin-compact) .main-view{isolation:isolate}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid var(--cp-accent-2);outline-offset:3px
+}
+.site-nav{background:rgba(8,20,46,.94);border-bottom:1px solid var(--cp-edge)}
+.brand-icon{background:linear-gradient(135deg,var(--cp-accent),var(--cp-accent-2));box-shadow:0 5px 20px var(--cp-glow)}
+.brand-highlight,.nav-user{color:var(--cp-accent-2)!important}
+.btn-primary{color:#fff;background:linear-gradient(125deg,var(--cp-accent),var(--cp-accent-2));box-shadow:0 10px 25px var(--cp-glow);position:relative;overflow:hidden}
+.btn-primary:hover{color:#fff;box-shadow:0 16px 34px var(--cp-glow)}
+:root[data-theme="premium"] .btn-primary{color:#061b29}
+.btn-outline{background:var(--cp-surface);border-color:var(--cp-edge);color:var(--cp-ink)}
+.btn-ghost,.text-link{color:var(--cp-accent)}
+.btn-ghost:hover,.text-link:hover{color:var(--cp-accent-2)}
+.package-card,.filter-panel,.order-summary,.form-card,.admin-card,.card-table,.detail-block,.profile-links,.stats-strip,.info-card,.faq-list details{
+ background:var(--cp-surface);border-color:var(--cp-edge);color:var(--cp-ink)
+}
+.package-card:hover{border-color:var(--cp-accent-2);box-shadow:0 24px 45px var(--cp-glow)}
+.hero{background:radial-gradient(ellipse at 80% 22%,rgba(38,179,193,.26),transparent 48%),radial-gradient(ellipse at 15% 85%,rgba(25,111,194,.3),transparent 55%),linear-gradient(125deg,#0a1938,#123764);color:white}
+:root[data-theme="elegant"] .hero{background:radial-gradient(circle at 80% 20%,rgba(237,160,223,.37),transparent 44%),linear-gradient(120deg,#29254d,#564477 65%,#435e92)}
+:root[data-theme="premium"] .hero{background:radial-gradient(circle at 80% 22%,rgba(11,235,221,.19),transparent 45%),radial-gradient(circle at 18% 84%,rgba(22,111,217,.25),transparent 48%),linear-gradient(125deg,#041021,#0b2444)}
+.hero:after{content:"";position:absolute;inset:auto -40% -120% -40%;height:110%;background:radial-gradient(ellipse,var(--cp-glow),transparent 65%);pointer-events:none}
+.stats-strip strong{color:var(--cp-accent)}
+.dark-panel{background:linear-gradient(140deg,#0b1734,#142950)}
+.expert-card{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.14)}
+:root[data-theme="premium"] .admin-shell{background:#071329}
+:root[data-theme="premium"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="premium"] select,
+:root[data-theme="premium"] textarea{background:#1b3152;color:#f0f7ff;border-color:#335370}
+:root[data-theme="premium"] input::placeholder,
+:root[data-theme="premium"] textarea::placeholder{color:#b6cce3}
+:root[data-theme="premium"] .package-card p,
+:root[data-theme="premium"] .form-card p,
+:root[data-theme="premium"] .info-card p{color:#b9cbe3}
+:root[data-theme="premium"] .stats-strip span{color:#b8d0ea}
+:root[data-theme="premium"] .form-card label,
+:root[data-theme="premium"] .admin-card label{color:var(--cp-ink)}
+:root[data-theme="premium"] table{color:var(--cp-ink)}
+/* Theme choice controls are defined in theme-buttons.css. */
+/* Small, keyboard-friendly micro-interactions. */
+.btn{will-change:transform}
+.btn .cp-ripple{position:absolute;display:block;pointer-events:none;background:#ffffff80;border-radius:50%;width:14px;height:14px;transform:translate(-50%,-50%) scale(0);animation:cp-ripple .56s ease-out forwards}
+@keyframes cp-ripple{to{opacity:0;transform:translate(-50%,-50%) scale(20)}}
+.btn-primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 18%,#ffffff50 48%,transparent 75%);transform:translateX(-130%);transition:transform .55s ease}
+.btn-primary:hover:before{transform:translateX(130%)}
+.btn.is-loading{cursor:progress;filter:saturate(.8)}
+/* Initial scene is the original project artwork. An authorized ThreeUI HTML scene is optional. */
+.hero[data-sylva-ready="true"]{min-height:520px}
+.hero-scene-frame{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.62;overflow:hidden}
+.hero-scene-frame iframe{border:0;width:100%;height:100%;min-height:520px;pointer-events:none}
+.hero[data-sylva-ready="true"] .hero-art{opacity:.35}
+.hero[data-sylva-ready="true"] .hero-copy{position:relative;z-index:2;text-shadow:0 2px 15px #07172f75}
+/* Real loading tasks only; never block the page waiting for a timer. */
+.cp-loader{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#07152ce8;backdrop-filter:blur(10px);color:white}
+.cp-loader[hidden]{display:none}
+.cp-loader-inner{text-align:center;padding:22px}
+.cp-loader-text{display:flex;gap:3px;justify-content:center;font-weight:900;letter-spacing:.08em;font-size:clamp(23px,4vw,44px)}
+.cp-loader-text span{background:linear-gradient(120deg,#31f2df,#65b9ff,#c8a0ff);background-size:250% 100%;color:transparent;background-clip:text;-webkit-background-clip:text;animation:cp-letter 1.1s ease-in-out infinite alternate}
+.cp-loader-label{margin-top:12px;color:#bdd6fa;font-size:12px}
+@keyframes cp-letter{from{transform:translateY(0);filter:brightness(.9);background-position:0% 0}to{transform:translateY(-8px);filter:brightness(1.45);background-position:100% 0}}
+@media(max-width:980px){.nav-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:600px){.hero[data-sylva-ready="true"]{min-height:480px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.btn{will-change:auto}}
+/* Subtle spatial light follows the mouse without altering content or events. */
+.package-card{position:relative}
+.package-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),var(--cp-glow),transparent 53%)}
+.package-card:hover::after{opacity:.5}
+:root[data-theme="elegant"] body{background:radial-gradient(circle at 2% 10%,#efdbf899,transparent 40%),radial-gradient(circle at 90% 17%,#bdeffd99,transparent 43%),var(--cp-bg)}
+:root[data-theme="premium"] body{background:radial-gradient(circle at 6% 4%,#123d60,transparent 39%),radial-gradient(circle at 95% 25%,#103f4b,transparent 40%),var(--cp-bg)}
+:root[data-theme="premium"] .info-card strong,
+:root[data-theme="premium"] .price{color:#71f0e4}
+:root[data-theme="premium"] .page-head h1,
+:root[data-theme="premium"] .section-head h2{color:#f2faff}
+:root[data-theme="premium"] .page-head p,
+:root[data-theme="premium"] .section-head p{color:#bdd2eb}
+:root[data-theme="premium"] .form-card .btn-outline,
+:root[data-theme="premium"] .admin-card .btn-outline{background:#203959;color:#e8f6ff}

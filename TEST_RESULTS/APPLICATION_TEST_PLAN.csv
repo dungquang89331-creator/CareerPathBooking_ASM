@@ -1,0 +1,21 @@
+﻿ID,Scenario,Actual result,Status
+CP01,Footer / contact,Not executed: Maven unavailable,BLOCKED
+CP02,Flash Sale 19–22h and eligible package list,Not executed: Maven unavailable,BLOCKED
+CP03,Back preserves catalog filters,Not executed: Maven unavailable,BLOCKED
+CP04,Add normal package once,Not executed: Maven unavailable,BLOCKED
+CP05,Duplicate request and double click,Not executed: Maven unavailable,BLOCKED
+CP06,Combo two lines without extra duplicates,Not executed: Maven unavailable,BLOCKED
+CP07,Independent carts across accounts,Not executed: Maven unavailable,BLOCKED
+CP08,Reject duplicate active booking,Not executed: Maven unavailable,BLOCKED
+CP09,Rebook DONE/CANCELLED package,Not executed: Maven unavailable,BLOCKED
+CP10,VI/EN menu and cart duplicate,Not executed: Maven unavailable,BLOCKED
+CP11,Advisor A/B scoped stats,Not executed: Maven unavailable,BLOCKED
+CP12,Advisor direct URL to other student denied,Not executed: Maven unavailable,BLOCKED
+CP13,Advisor list filters,Not executed: Maven unavailable,BLOCKED
+CP14,Disable exclusively assigned unpaid inactive booking account,Not executed: Maven unavailable,BLOCKED
+CP15,Reject paid / active / multi-advisor account,Not executed: Maven unavailable,BLOCKED
+CP16,Reject Admin or other consultant target,Not executed: Maven unavailable,BLOCKED
+CP17,Audit row and old session revocation,Not executed: Maven unavailable,BLOCKED
+CP18,Admin reactivate,Not executed: Maven unavailable,BLOCKED
+CP19,All three themes responsive,Not executed: Maven unavailable,BLOCKED
+CP20,Regression of existing modules,Not executed: Maven unavailable,BLOCKED

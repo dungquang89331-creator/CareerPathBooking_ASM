@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CareerPathBooking Full UI" verbose="1">
+  <test name="All UI tests">
+
+    <classes>
+      <class name="poly.edu.careerpath.ui.tests.SmokeTest"/>
+      <class name="poly.edu.careerpath.ui.tests.LoginUITest"/>
+      <class name="poly.edu.careerpath.ui.tests.RegisterUITest"/>
+      <class name="poly.edu.careerpath.ui.tests.AuthorizationTest"/>
+      <class name="poly.edu.careerpath.ui.tests.CategoryCRUDTest"/>
+    </classes>
+  </test>
+</suite>

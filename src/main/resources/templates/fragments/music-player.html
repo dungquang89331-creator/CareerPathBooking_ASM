@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<template th:fragment="soundscape" id="cp-music-template" th:attr="data-catalog=@{/data/music-playlists.json}">
+  <section id="cp-music" class="cp-music" aria-label="CareerPath Soundscape"
+           th:attr="data-play=#{music.play},data-pause=#{music.pause},data-mute=#{music.mute},data-unmute=#{music.unmute},
+                    data-loading=#{music.loading},data-blocked=#{music.blocked},data-error=#{music.error},
+                    data-unavailable=#{music.unavailable},data-unknown=#{music.unknown},data-asleep=#{music.asleep}">
+    <svg width="0" height="0" class="cp-music-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="cpm-note" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12M9 10l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+      <symbol id="cpm-play" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="cpm-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></symbol>
+      <symbol id="cpm-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="cpm-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="cpm-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+      <symbol id="cpm-back" viewBox="0 0 24 24"><path d="M6 5v14m12-13-9 6 9 6z" fill="currentColor"/></symbol>
+      <symbol id="cpm-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z" fill="currentColor"/></symbol>
+      <symbol id="cpm-loop" viewBox="0 0 24 24"><path d="M19 8H7a3 3 0 0 0-3 3v1m12-7 3 3-3 3M5 16h12a3 3 0 0 0 3-3v-1m-12 7-3-3 3-3"/></symbol>
+      <symbol id="cpm-shuffle" viewBox="0 0 24 24"><path d="M4 7h3l10 10h3m-3-3 3 3-3 3M4 17h3l3-3m4-4 3-3h3m-3-3 3 3-3 3"/></symbol>
+      <symbol id="cpm-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol>
+      <symbol id="cpm-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zm12 1 4 4m0-4-4 4"/></symbol>
+    </svg>
+    <button type="button" class="cp-music-launch" data-action="reopen" aria-controls="cp-music-mini" hidden
+            th:title="#{music.open}" th:aria-label="#{music.open}"><svg aria-hidden="true"><use href="#cpm-note"/></svg></button>
+    <div class="cp-music-mini" id="cp-music-mini">
+      <span class="cp-music-mark" aria-hidden="true"><svg><use href="#cpm-note"/></svg></span>
+      <div class="cp-music-meta"><span data-title="playlist">CareerPath Soundscape</span><strong data-title="track">—</strong></div>
+      <canvas class="cp-music-mini-wave" width="58" height="28" aria-hidden="true"></canvas>
+      <button type="button" class="cp-music-play" data-action="play" th:title="#{music.play}" th:aria-label="#{music.play}"><svg aria-hidden="true"><use href="#cpm-play"/></svg></button>
+      <button type="button" data-action="expand" aria-controls="cp-music-panel" aria-expanded="false" th:title="#{music.expand}" th:aria-label="#{music.expand}"><svg aria-hidden="true"><use href="#cpm-up"/></svg></button>
+    </div>
+    <div class="cp-music-panel" id="cp-music-panel" role="region" aria-labelledby="cp-music-heading" hidden>
+      <header class="cp-music-head">
+        <h2 id="cp-music-heading">CareerPath <strong>Soundscape</strong></h2>
+        <button type="button" data-action="collapse" th:title="#{music.collapse}" th:aria-label="#{music.collapse}"><svg aria-hidden="true"><use href="#cpm-down"/></svg></button>
+        <button type="button" data-action="close" th:title="#{music.close}" th:aria-label="#{music.close}"><svg aria-hidden="true"><use href="#cpm-close"/></svg></button>
+      </header>
+      <div class="cp-music-cover">
+        <img data-art width="550" height="330" decoding="async" alt="" hidden>
+        <div class="cp-music-now">
+          <span data-title="playlist"></span>
+          <strong data-title="track">—</strong>
+          <small data-artist></small>
+        </div>
+        <canvas class="cp-music-wave" width="360" height="76" aria-hidden="true"></canvas>
+      </div>
+      <div class="cp-music-progress">
+        <input type="range" id="cp-music-seek" data-seek min="0" max="100" value="0" step=".1" th:aria-label="#{music.seek}" disabled>
+        <div class="cp-music-times"><span data-elapsed>0:00</span><span data-duration>—</span></div>
+      </div>
+      <div class="cp-music-transport">
+        <button type="button" data-action="shuffle" aria-pressed="false" th:title="#{music.shuffle}" th:aria-label="#{music.shuffle}"><svg aria-hidden="true"><use href="#cpm-shuffle"/></svg></button>
+        <button type="button" data-action="previous" th:title="#{music.previous}" th:aria-label="#{music.previous}"><svg aria-hidden="true"><use href="#cpm-back"/></svg></button>
+        <button type="button" class="cp-music-play" data-action="play" th:title="#{music.play}" th:aria-label="#{music.play}"><svg aria-hidden="true"><use href="#cpm-play"/></svg></button>
+        <button type="button" data-action="next" th:title="#{music.next}" th:aria-label="#{music.next}"><svg aria-hidden="true"><use href="#cpm-next"/></svg></button>
+        <button type="button" data-action="repeat" aria-pressed="false" th:title="#{music.repeat}" th:aria-label="#{music.repeat}"><svg aria-hidden="true"><use href="#cpm-loop"/></svg></button>
+      </div>
+      <div class="cp-music-volume">
+        <button type="button" data-action="mute" aria-pressed="false" th:title="#{music.mute}" th:aria-label="#{music.mute}"><svg aria-hidden="true"><use href="#cpm-volume"/></svg></button>
+        <input type="range" data-volume min="0" max="100" value="15" th:aria-label="#{music.volume}">
+        <span data-volume-text aria-hidden="true">15%</span>
+      </div>
+      <label class="cp-music-option cp-music-library"><span th:text="#{music.playlist}">Bộ nhạc</span><select data-playlist></select></label>
+      <ol class="cp-music-tracks" data-tracks th:aria-label="#{music.tracks}"></ol>
+      <details class="cp-music-settings">
+        <summary th:text="#{music.settings}">Cài đặt âm nhạc</summary>
+        <label class="cp-music-option"><span th:text="#{music.follow}">Đổi nhạc theo giao diện</span><input type="checkbox" data-follow checked></label>
+        <label class="cp-music-option"><span th:text="#{music.focus}">Chế độ tập trung</span><input type="checkbox" data-focus></label>
+        <label class="cp-music-option"><span th:text="#{music.voice}">Khi trợ lý đọc</span>
+          <select data-voice><option value="duck" th:text="#{music.duck}">Giảm âm lượng</option><option value="pause" th:text="#{music.voicePause}">Tạm ngưng</option></select>
+        </label>
+        <label class="cp-music-option"><span th:text="#{music.visualizer}">Hiệu ứng sóng âm</span>
+          <select data-visualizer>
+            <option value="theme" th:text="#{music.byTheme}">Theo giao diện</option>
+            <option value="bars" th:text="#{music.bars}">Phổ Neon</option>
+            <option value="wave" th:text="#{music.wave}">Sóng mềm</option>
+            <option value="aurora" th:text="#{music.aurora}">Sóng cực quang</option>
+            <option value="gold" th:text="#{music.gold}">Phổ vàng kim</option>
+            <option value="circle" th:text="#{music.circle}">Nhịp thiên hà</option>
+            <option value="off" th:text="#{music.off}">Tắt</option>
+          </select>
+        </label>
+        <label class="cp-music-option"><span th:text="#{music.timer}">Hẹn giờ tắt</span>
+          <select data-timer>
+            <option value="0" th:text="#{music.off}">Tắt</option>
+            <option value="15" th:text="#{music.15}">15 phút</option>
+            <option value="30" th:text="#{music.30}">30 phút</option>
+            <option value="60" th:text="#{music.60}">60 phút</option>
+          </select><time data-countdown hidden></time>
+        </label>
+      </details>
+    </div>
+    <p class="cp-music-status" role="status" data-status hidden></p>
+  </section>
+</template>
+</html>

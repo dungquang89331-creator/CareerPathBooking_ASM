@@ -1,0 +1,13 @@
+XML valid: pom.xml
+XML valid: automation-ui/pom.xml
+Workflow YAML parsed; push, pull_request, workflow_dispatch, smoke, full, upload-artifact; merged SQL only.
+Template field/action/CSRF matched: auth/login.html
+Template field/action/CSRF matched: auth/signup.html
+Template field/action/CSRF matched: admin/category-form.html
+Locator targets matched: admin/categories.html
+Locator targets matched: fragments/layout.html
+Locator targets matched: consultant/students.html
+Locator targets matched: consultation/list.html
+Locator targets matched: account/profile.html
+Selenium cases: 20
+Production src/main files unchanged: 221

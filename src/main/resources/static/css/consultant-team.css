@@ -1,0 +1,105 @@
+/* Elite Six: scoped to the home team only. No global background or theme changes. */
+html:root .cp-team {
+  --team-bg: rgba(225,243,255,.58); --team-card: rgba(243,250,255,.58);
+  --team-ink:#102c49; --team-muted:#263f59; --team-link:#064c91;
+  --team-edge:rgba(255,255,255,.85); --team-chip:rgba(239,249,255,.91);
+  --team-shadow:0 12px 35px rgba(12,45,80,.18); --team-button:#0759a5;
+  padding:clamp(16px,3.2vw,48px); border:1px solid var(--team-edge); border-radius:28px;
+  background:var(--team-bg); color:var(--team-ink); box-shadow:var(--team-shadow);
+  backdrop-filter:blur(6px) saturate(125%); -webkit-backdrop-filter:blur(6px) saturate(125%);
+  min-width:0;
+}
+html:root[data-theme="elegant"] .cp-team {
+  --team-bg:rgba(237,221,255,.62); --team-card:rgba(255,244,255,.60);
+  --team-ink:#32214f; --team-muted:#4d3a62; --team-link:#57319a;
+  --team-edge:rgba(255,241,255,.92); --team-chip:rgba(253,244,255,.92);
+  --team-shadow:0 12px 35px rgba(76,32,116,.19); --team-button:#6241a2;
+}
+html:root[data-theme="premium"] .cp-team {
+  --team-bg:rgba(6,23,43,.65); --team-card:rgba(10,33,56,.64);
+  --team-ink:#f1f8ff; --team-muted:#d8e7f6; --team-link:#9ff5ff;
+  --team-edge:rgba(156,231,255,.55); --team-chip:rgba(9,32,56,.92);
+  --team-shadow:0 12px 35px rgba(2,12,28,.34); --team-button:#12576c;
+}
+html:root .cp-team .cp-team-head {margin:0 0 24px; max-width:78ch;}
+html:root .cp-team .cp-team-head h2 {font-size:clamp(24px,3vw,40px);line-height:1.2;color:var(--team-ink);margin:8px 0;letter-spacing:-.025em;}
+html:root .cp-team .cp-team-head p,html:root .cp-team .cp-team-info p,html:root .cp-team .cp-team-booking p {color:var(--team-muted);line-height:1.55;margin:8px 0;}
+html:root .cp-team .cp-team-kicker,html:root .cp-team .cp-team-slogan {font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--team-link);overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);align-items:stretch;}
+html:root .cp-team .cp-team-card {
+ --member-glow:20,125,255; --team-x:50%; --team-y:40%; --team-rx:0deg; --team-ry:0deg;
+ min-width:0; display:flex;flex-direction:column;overflow:hidden;position:relative;border-radius:24px;
+ border:1px solid var(--team-edge);background:var(--team-card);box-shadow:var(--team-shadow);
+ transform:perspective(900px) rotateX(var(--team-rx)) rotateY(var(--team-ry));
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+html:root .cp-team [data-member="nguyen-quang-dung"] {--member-glow:168,85,247;}
+html:root .cp-team [data-member="nguyen-trung-hau"] {--member-glow:16,185,129;}
+html:root .cp-team [data-member="vo-duy-minh"] {--member-glow:99,102,241;}
+html:root .cp-team [data-member="nguyen-quang-tu"] {--member-glow:6,182,212;}
+html:root .cp-team [data-member="nguyen-tuan-nghia"] {--member-glow:212,175,55;}
+html:root .cp-team .cp-team-portrait {
+ position:relative; isolation:isolate;display:flex;align-items:flex-end;justify-content:center;
+ height:clamp(210px,24vw,330px);overflow:hidden;padding-top:12px;
+ background:radial-gradient(ellipse at var(--team-x) var(--team-y),rgba(var(--member-glow),.35),transparent 72%);
+}
+html:root .cp-team .cp-team-portrait img {display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:center bottom;transition:transform .3s ease;}
+html:root .cp-team .cp-team-index,html:root .cp-team .cp-team-pending {position:absolute;z-index:1;background:var(--team-chip);color:var(--team-ink);font-size:11px;font-weight:700;border:1px solid var(--team-edge);border-radius:10px;padding:5px 9px;}
+html:root .cp-team .cp-team-index {top:12px;left:12px;}
+html:root .cp-team .cp-team-pending {bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+html:root .cp-team .cp-team-info {padding:clamp(12px,1.5vw,22px);display:flex;flex:1;flex-direction:column;min-width:0;border-top:1px solid var(--team-edge);}
+html:root .cp-team .cp-team-info h3 {font-size:clamp(17px,1.5vw,22px);color:var(--team-ink);margin:0 0 6px;line-height:1.25;overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-specialty {font-size:13px;font-weight:750;color:var(--team-link);min-height:2.7em;line-height:1.35;overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-info > p {font-size:14px;min-height:4.8em;overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-details {margin-top:auto;min-width:0;}
+html:root .cp-team .cp-team-details summary {cursor:pointer;border:1px solid var(--team-edge);border-radius:12px;background:var(--team-chip);padding:10px 12px;color:var(--team-link);font-size:14px;font-weight:750;transition:box-shadow .2s ease;}
+html:root .cp-team .cp-team-details summary:hover {box-shadow:0 0 16px rgba(var(--member-glow),.32);}
+html:root .cp-team .cp-team-details summary:focus-visible,html:root .cp-team .cp-team-catalog:focus-visible {outline:3px solid var(--team-link);outline-offset:3px;}
+html:root .cp-team .cp-team-note {font-size:12px;}
+html:root .cp-team .cp-team-booking {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:28px;padding:18px;border:1px solid var(--team-edge);border-radius:18px;background:var(--team-card);}
+html:root .cp-team .cp-team-booking h3 {font-size:17px;color:var(--team-ink);margin:0;}
+html:root .cp-team .cp-team-active {display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0 0;list-style:none;}
+html:root .cp-team .cp-team-active li {border:1px solid var(--team-edge);background:var(--team-chip);color:var(--team-ink);padding:4px 10px;border-radius:999px;font-size:12px;}
+html:root .cp-team .cp-team-catalog {color:white;background:var(--team-button);white-space:normal;}
+@media (hover:hover) and (pointer:fine) {
+ html:root .cp-team .cp-team-card:hover {box-shadow:var(--team-shadow),0 0 24px rgba(var(--member-glow),.30);border-color:rgba(var(--member-glow),.65);}
+ html:root .cp-team .cp-team-card:hover .cp-team-portrait img {transform:scale(1.025);}
+}
+@media(min-width:1800px) {html:root .cp-team .cp-team-grid {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:950px) {html:root .cp-team .cp-team-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:540px) {html:root .cp-team .cp-team-grid {grid-template-columns:minmax(0,1fr);} html:root .cp-team .cp-team-portrait{height:270px;} html:root .cp-team .cp-team-info > p,html:root .cp-team .cp-team-specialty {min-height:0;} }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+ html:root .cp-team {--team-bg:#e8f3fc;--team-card:#f5faff;}
+ html:root[data-theme="elegant"] .cp-team {--team-bg:#eee3fa;--team-card:#faf2ff;}
+ html:root[data-theme="premium"] .cp-team {--team-bg:#102b43;--team-card:#173853;}
+}
+@media(prefers-reduced-motion:reduce) {
+ html:root .cp-team .cp-team-card,html:root .cp-team .cp-team-portrait img,html:root .cp-team .cp-team-details summary {transition:none;transform:none;}
+ html:root .cp-team .cp-team-card:hover .cp-team-portrait img {transform:none;}
+}
+
+/* Profile popup: opening a profile must not resize the team grid. */
+html:root .cp-team .cp-team-profile-button {
+  margin-top:auto; display:block; width:100%; text-align:left; font:inherit;
+  font-size:14px; font-weight:750; cursor:pointer; border:1px solid var(--team-edge);
+  border-radius:12px; background:var(--team-chip); color:var(--team-link);
+  padding:10px 12px; transition:box-shadow .2s ease;
+}
+html:root .cp-team .cp-team-profile-button:hover {box-shadow:0 0 16px rgba(var(--member-glow),.32);}
+html:root .cp-team :is(.cp-team-profile-button,.cp-team-dialog-close):focus-visible {outline:3px solid var(--team-link);outline-offset:3px;}
+html:root .cp-team .cp-team-grid:has(.cp-team-details[open]) {align-items:start;}
+html:root .cp-team .cp-team-dialog {
+  position:fixed; inset:0; margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 32px));
+  max-width:calc(100% - 32px); max-height:calc(100dvh - 32px); overflow:auto;
+  padding:clamp(18px,4vw,30px); border:1px solid var(--team-edge); border-radius:24px;
+  background:var(--team-chip); color:var(--team-ink); box-shadow:0 24px 85px #06152b70;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+html:root .cp-team .cp-team-dialog:not([open]) {display:none;}
+html:root .cp-team .cp-team-dialog::backdrop {background:rgba(5,17,35,.48);backdrop-filter:blur(3px);}
+html:root .cp-team .cp-team-dialog-head {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+html:root .cp-team .cp-team-dialog h3 {margin:0 0 8px;color:var(--team-ink);font-size:clamp(22px,4vw,30px);overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-dialog-specialty {color:var(--team-link);font-weight:750;line-height:1.4;overflow-wrap:anywhere;}
+html:root .cp-team .cp-team-dialog-body p {color:var(--team-muted);line-height:1.65;overflow-wrap:anywhere;margin:14px 0 0;}
+html:root .cp-team .cp-team-dialog-close {flex:none; width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--team-edge);background:var(--team-card);color:var(--team-ink);font-size:24px;line-height:1;cursor:pointer;}
+@media(prefers-reduced-motion:reduce) {html:root .cp-team .cp-team-profile-button {transition:none;}}

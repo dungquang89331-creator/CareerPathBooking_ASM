@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Giỏ đặt lịch')}"></head>
+<body class="booking-flow">
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+<main class="container main-view booking-view">
+  <header class="page-head booking-head">
+    <div>
+      <h1 th:text="#{repair.cart.title}">Giỏ đặt lịch tư vấn</h1>
+      <p th:unless="${#lists.isEmpty(rows)}">Chọn chuyên viên, ngày và giờ, rồi nhấn <strong>Cập nhật&nbsp;lịch</strong> cho từng buổi.</p>
+    </div>
+    <th:block th:unless="${#lists.isEmpty(rows)}">
+      <ol th:replace="~{fragments/layout :: bookingSteps(1)}"></ol>
+    </th:block>
+  </header>
+
+  <section class="empty-state" th:if="${#lists.isEmpty(rows)}">
+    <h2 th:text="#{repair.cart.empty}">Giỏ đặt lịch đang trống</h2>
+    <p th:text="#{repair.cart.empty.desc}">Chọn một gói tư vấn để xem chuyên viên và đặt giờ hẹn.</p>
+    <a th:href="@{/consultation/list}" class="btn btn-primary" th:text="#{repair.cart.explore}">Khám phá gói tư vấn →</a>
+  </section>
+
+  <div class="cart-layout" th:unless="${#lists.isEmpty(rows)}">
+    <div class="cart-items">
+      <article class="cart-card" th:each="row, s : ${rows}">
+        <header class="cart-heading" th:if="${row.pkg != null}">
+          <img th:src="@{${row.pkg.image != null and !#strings.isEmpty(row.pkg.image) ? row.pkg.image : '/images/default-card.svg'}}"
+               th:data-fallback="@{/images/default-card.svg}" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="">
+          <div class="cart-description">
+            <span class="eyebrow" th:text="${row.pkg.category.name}">Loại tư vấn</span>
+            <h2 th:text="${row.pkg.name}">Tên gói</h2>
+            <span class="session-meta" th:text="|Buổi ${s.count} · ${row.pkg.duration} phút|"></span>
+          </div>
+          <strong class="price" th:text="|${#numbers.formatInteger(row.price,1,'POINT')} ₫|">Giá</strong>
+        </header>
+        <p class="field-error" th:if="${row.pkg == null}" th:text="#{repair.cart.no.pkg}">Gói này đã ngừng cung cấp. Hãy xóa gói để tiếp tục.</p>
+        <p class="notice" th:if="${row.pkg != null and #lists.isEmpty(row.consultants)}" th:text="#{repair.cart.no.advisor}">Hiện chưa có chuyên viên phù hợp. Hãy xóa gói này hoặc thử lại sau.</p>
+
+        <form th:if="${row.pkg != null and !#lists.isEmpty(row.consultants)}" class="cart-edit" method="post"
+              th:action="@{/cart/update}" th:attr="aria-label=|Cập nhật buổi ${s.count}|">
+          <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+          <input type="hidden" name="lineId" th:value="${row.item.lineId}">
+          <div class="cart-fields">
+            <label class="expert-field">Chuyên viên
+              <select class="wrap-select" name="consultantId" required>
+                <option value="" th:text="#{repair.cart.choose.advisor}">Chọn chuyên viên</option>
+                <option th:each="expert : ${row.consultants}" th:value="${expert.id}"
+                        th:selected="${expert.id == row.item.consultantId}"
+                        th:text="${#strings.isEmpty(expert.specialty) ? expert.fullName : expert.fullName + ' · ' + expert.specialty}">Chuyên viên</option>
+              </select>
+            </label>
+            <label>Ngày tư vấn
+              <input type="date" name="preferredDate" th:value="${row.item.preferredDate}" required>
+            </label>
+            <label>Khung giờ
+              <select class="wrap-select" name="preferredTime" required>
+                <option value="">Chọn giờ</option>
+                <option th:each="t : ${times}" th:value="${t}" th:selected="${t == row.item.preferredTime}" th:text="${t}">09:00</option>
+              </select>
+            </label>
+            <small class="schedule-note" role="status" hidden>Thay đổi chưa lưu. Nhấn Cập nhật lịch trước khi chuyển sang buổi khác hoặc xác nhận.</small>
+          </div>
+          <div class="cart-row-actions">
+            <button class="btn btn-outline btn-full save-session" type="submit">
+              <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              Cập nhật lịch
+            </button>
+          </div>
+        </form>
+        <form class="remove-session" method="post" th:action="@{/cart/remove/{id}(id=${row.item.lineId})}">
+          <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+          <button class="btn btn-danger btn-full" type="submit" th:attr="aria-label=|Xóa gói này, buổi ${s.count}|">
+            <svg th:replace="~{fragments/layout :: binIcon}"></svg>
+            Xóa gói này
+          </button>
+        </form>
+      </article>
+    </div>
+
+    <aside class="order-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+        Tổng quan đặt lịch
+      </h2>
+      <div class="summary-line"><span>Số buổi tư vấn</span><strong th:text="${#lists.size(rows)}">0</strong></div>
+      <p class="cp-saving" th:if="${currentRole=='CONSULTANT'}">Chuyên viên được miễn phí toàn bộ buổi tư vấn.</p>
+      <p class="cp-saving" th:if="${currentRole!='CONSULTANT' and rows[0].discount>0}"
+         th:text="|Đã áp dụng ưu đãi combo ${rows[0].discount}%. Giá sẽ được kiểm tra lại khi xác nhận.|"></p>
+      <div class="summary-line total"><span>Tổng tạm tính</span><strong th:text="|${#numbers.formatInteger(total,1,'POINT')} ₫|">Tổng</strong></div>
+      <p class="hint">Hệ thống kiểm tra trùng lịch khi xác nhận.<th:block th:if="${currentRole!='CONSULTANT' and rows[0].discount==0}"> Ưu đãi combo áp dụng từ 2 buổi hợp lệ.</th:block></p>
+      <div class="summary-actions">
+        <a class="btn btn-primary btn-full" th:href="@{/booking/checkout}">
+          Tiếp tục xác nhận
+          <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-outline btn-full" th:href="@{/consultation/list}">
+          <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Thêm gói khác
+        </a>
+        <form th:action="@{/cart/clear}" method="post" data-confirm="Xóa toàn bộ giỏ đặt lịch?">
+          <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+          <button class="btn btn-danger btn-full clear-cart" type="submit">
+            <svg th:replace="~{fragments/layout :: binIcon}"></svg>
+            Xóa toàn bộ giỏ
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

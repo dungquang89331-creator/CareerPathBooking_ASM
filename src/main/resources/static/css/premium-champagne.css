@@ -1,0 +1,98 @@
+/* CareerPath — Champagne Gold Luxury Crystal Glass.
+   Load last. No image URL, layout, JavaScript or backend changes.
+   Premium selector only; the Premium choice button previews its own palette in all themes. */
+html:root[data-theme="premium"] {
+  color-scheme: light;
+  --cp-bg:#fffaeb; --cp-bg-end:#f5e6c8; --cp-surface:#fffaf0;
+  --cp-ink:#49371b; --cp-soft:#6d604b; --cp-accent:#80601e; --cp-accent-2:#9b742b;
+  --cp-edge:rgba(128,96,30,.28); --cp-glow:rgba(217,182,108,.34);
+  --gg-wash:rgba(255,247,226,.06); --gg-tint:250,247,237;
+  --gg-alpha:.47; --gg-reading-alpha:.76; --gg-dense-alpha:.96;
+  --gg-blur:5px; --gg-saturation:130%;
+  --gg-ink:#49371b; --gg-muted:#6d604b; --gg-link:#80601e;
+  --gg-dark:rgba(250,247,237,.86); --gg-edge:rgba(255,243,204,.85);
+  --gg-input:rgba(255,253,246,.97);
+  --gg-btn:linear-gradient(135deg,#fff3cc 0%,#f5e6c8 45%,#d9b66c 100%);
+  --gg-shadow:0 12px 35px rgba(128,96,30,.15),inset 0 1px 2px rgba(255,255,255,.85);
+  --gold-border:#b99a58; --gold-focus:#80601e;
+}
+/* Preserve the shared background-image and hero geometry. */
+html:root[data-theme="premium"] .hero-copy {background-color:rgba(var(--gg-tint),var(--gg-alpha));}
+html:root[data-theme="premium"] .hero-float {background:rgba(255,250,235,.92);border-color:var(--gold-border);color:var(--gg-ink);box-shadow:var(--gg-shadow);}
+html:root[data-theme="premium"] .hero .orange-tag {border-color:var(--gold-border);}
+html:root[data-theme="premium"] :is(.site-nav,.site-footer,.admin-sidebar,.dark-panel,.cta-panel,.auth-promo,.expert-card) {color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.site-footer,.dark-panel,.cta-panel,.auth-promo,.expert-card) p {color:var(--gg-muted);}
+html:root[data-theme="premium"] :is(.site-footer,.dark-panel,.cta-panel,.auth-promo) :is(h1,h2,h3,h4,.eyebrow,.text-link),html:root[data-theme="premium"] .dark-panel .section-head h2 {color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.dark-panel,.auth-promo) .expert-card,html:root[data-theme="premium"] .auth-art {background:rgba(255,250,235,.84);border-color:var(--gold-border);box-shadow:var(--gg-shadow);}
+html:root[data-theme="premium"] .auth-art span {color:var(--gg-link);}
+html:root[data-theme="premium"] :is(.site-footer .brand,.site-footer a:not(.brand),.footer-bottom,.admin-sidebar .brand,.admin-sidebar .side-label,.admin-sidebar>a:not(.brand),.admin-sidebar .link-btn) {color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.site-footer a:hover,.admin-sidebar>a:hover,.site-nav .nav-items>a:hover) {color:var(--gg-link);}
+html:root[data-theme="premium"] :is(.footer-bottom,.admin-sidebar hr) {border-color:var(--cp-edge);}
+html:root[data-theme="premium"] .admin-sidebar>a:hover {background:rgba(217,182,108,.23);}
+/* Navbar: paint only. Do not change Full Width layout or hamburger rules. */
+html:root[data-theme="premium"] .site-nav {background-color:rgba(250,247,237,.86);}
+html:root[data-theme="premium"] .site-nav.gg-scrolled {background:rgba(250,247,237,.95);}
+html:root[data-theme="premium"] .site-nav :is(.brand,.nav-items>a,.nav-actions>a,.nav-actions .muted,.nav-toggle) {color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.site-nav,.admin-sidebar) :is(.brand-highlight,.nav-user) {color:var(--gg-link)!important;}
+html:root[data-theme="premium"] .brand-icon {background:linear-gradient(135deg,#80601e,#c9a45c);color:white;}
+html:root[data-theme="premium"] .site-nav .account-menu>.nav-user {background:rgba(255,250,235,.72);border-color:var(--gold-border);}
+html:root[data-theme="premium"] .site-nav .account-menu>a {background:rgba(255,250,235,.84);color:var(--gg-ink);border-color:var(--gold-border);box-shadow:0 4px 12px #80601e19,inset 0 1px 1px #fff;}
+html:root[data-theme="premium"] .site-nav .account-menu>a:is([href*='/admin/dashboard'],[href*='/consultant/schedule'],[href*='/booking/list']) {background:var(--gg-btn);color:var(--gg-ink);}
+html:root[data-theme="premium"] .site-nav .account-menu>form>.link-btn {color:#fff;}
+html:root[data-theme="premium"] .site-nav .btn-outline {background:rgba(255,250,235,.88);color:var(--gg-ink);border-color:var(--gold-border);}
+html:root[data-theme="premium"] #siteNav .nav-toggle {background:rgba(255,250,235,.85);border-color:var(--gold-border);}
+html:root[data-theme="premium"] #siteNav :is(.nav-toggle,.nav-items>a,.nav-actions>a,.account-menu>a,.link-btn):focus-visible {outline-color:var(--gold-focus);}
+html:root[data-theme="premium"] #siteNav .nav-items {border-color:var(--cp-edge);}
+html:root[data-theme="premium"] .theme-switcher {background:rgba(255,250,235,.36);border-color:var(--gold-border);}
+/* Gold buttons and readable dense surfaces. */
+html:root[data-theme="premium"] .btn-primary,html:root[data-theme="premium"] .btn-primary:hover {color:var(--gg-ink);border-color:var(--gold-border);}
+html:root[data-theme="premium"] :is(.btn-outline,.pagination a,.password-toggle) {border-color:var(--gold-border);color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.form-card,.admin-card) .btn-outline {background:rgba(var(--gg-tint),.88);color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.pagination a.active,.pagination a:hover) {color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea) {border-color:#bca775;}
+html:root[data-theme="premium"] :is(input,select,textarea):focus {border-color:var(--gold-focus);}
+html:root[data-theme="premium"] :is(td,th) {border-bottom-color:var(--cp-edge);}
+html:root[data-theme="premium"] :is(.notice,.chart-wrap) {background:#fffaf0;color:var(--gg-ink);}
+html:root[data-theme="premium"] :is(.good,.expert-card .mini-badge) {color:#116344;}
+html:root[data-theme="premium"] :is(.field-error,.danger) {color:#a51d37!important;}
+html:root[data-theme="premium"] .metric-card .metric-symbol {background:#f5e6c8;color:var(--gg-link);}
+html:root[data-theme="premium"] :is(.modal-content,.dropdown-menu,.toast) {background:rgba(var(--gg-tint),.98);color:var(--gg-ink);border-color:var(--gold-border);box-shadow:var(--gg-shadow);}
+html:root[data-theme="premium"] :is(.dropdown-item,.modal-title) {color:var(--gg-ink);}
+html:root[data-theme="premium"] .dropdown-item:hover {background:#f5e6c8;}
+html:root[data-theme="premium"] .dropdown-item.active {background:var(--gg-btn);color:var(--gg-ink);}
+/* Elite Six: retain layout, individual portraits, popup and behavior. */
+html:root[data-theme="premium"] .cp-team {
+  --team-bg:rgba(250,247,237,.66); --team-card:rgba(255,250,235,.80);
+  --team-ink:#49371b; --team-muted:#6d604b; --team-link:#80601e;
+  --team-edge:rgba(185,154,88,.68); --team-chip:rgba(255,250,235,.96);
+  --team-shadow:0 12px 35px #80601e24; --team-button:#80601e;
+}
+html:root[data-theme="premium"] .cp-team .cp-team-portrait {background:radial-gradient(ellipse at var(--team-x) var(--team-y),rgba(220,229,237,.83),rgba(217,182,108,.23) 48%,transparent 75%);}
+html:root[data-theme="premium"] .cp-team :is(.cp-team-profile-button,.cp-team-details summary) {background:var(--gg-btn);color:var(--gg-ink);}
+html:root[data-theme="premium"] .cp-team .cp-team-dialog {box-shadow:0 24px 85px #49371b42;}
+html:root[data-theme="premium"] .cp-team .cp-team-dialog::backdrop {background:rgba(73,55,27,.32);}
+/* Chat panel, not the orb. */
+html:root[data-theme="premium"] .cp-chat-panel {background:rgba(var(--gg-tint),.94);box-shadow:var(--gg-shadow);}
+html:root[data-theme="premium"] .cp-chat-head {background:var(--gg-btn);color:var(--gg-ink);}
+html:root[data-theme="premium"] .cp-chat-head small {color:var(--gg-muted);}
+html:root[data-theme="premium"] .cp-chat-head button {color:var(--gg-ink);border-color:var(--gold-border);}
+html:root[data-theme="premium"] .cp-chat-user {background:linear-gradient(135deg,#f5e6c8,#d9b66c);color:var(--gg-ink);}
+html:root[data-theme="premium"] .cp-chat-bot {background:#fffaf0;}
+/* Only the Premium choice's appearance changes in other themes. */
+.theme-switcher .theme-btn-premium .btn-wrapper {border-color:#b99a58;background:#f5e6c8;box-shadow:inset 0 1px 0 #fff,0 5px 15px #80601e38;}
+.theme-switcher .theme-btn-premium .gradient-layer {background:conic-gradient(from calc(var(--layer)*48deg),transparent 5%,#fff8dd 15%,transparent 28%,#d9b66cbb 44%,transparent 58%,#dce5ed 72%,transparent 87%);}
+.theme-switcher .theme-btn-premium .gradient-layer:nth-child(3n) {filter:none;}
+.theme-switcher .theme-btn-premium .btn-wrapper::after {background:linear-gradient(120deg,#fffaf0e0,#d9b66cbd);box-shadow:inset 0 1px 0 #fff;}
+.theme-switcher .theme-btn-premium .text-overlay {color:#49371b;text-shadow:0 1px 1px #fff;}
+.theme-switcher .theme-btn-premium:hover .btn-wrapper {border-color:#c9a45c;box-shadow:0 0 20px #d9b66caa,inset 0 1px 1px #fff;}
+.theme-switcher .theme-btn-premium[aria-pressed="true"] {box-shadow:0 0 0 2px #fff3cc,0 0 18px #d9b66c99;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html:root[data-theme="premium"] {--gg-alpha:.92;--gg-reading-alpha:.97;--gg-dense-alpha:.99;--gg-dark:rgba(250,247,237,.98);}
+  html:root[data-theme="premium"] .cp-team {--team-bg:#f5e6c8;--team-card:#fffaf0;}
+}
+html:root[data-theme="premium"] .cp-team .cp-team-catalog {color:var(--gg-ink);background:var(--gg-btn);}
+html:root[data-theme="premium"] .site-footer .brand-highlight {color:var(--gg-link)!important;}
+html:root[data-theme="premium"] .cp-team .cp-team-profile-button:hover {box-shadow:0 0 16px #d9b66c66;}
+html:root[data-theme="premium"] .cp-team .cp-team-card:hover {border-color:var(--gold-border);box-shadow:var(--team-shadow),0 0 24px #d9b66c55;}
+/* Slightly stronger ink on the highly translucent hero for readability. */
+html:root[data-theme="premium"] .hero :is(.hero-lead,.hero-trust p,.btn-ghost) {color:var(--gg-ink);}

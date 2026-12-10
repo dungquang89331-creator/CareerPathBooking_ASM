@@ -1,0 +1,20 @@
+/target/
+/.idea/*
+!/.idea/misc.xml
+*.iml
+/.classpath
+/.project
+/.settings/
+/uploads/
+/private-attachments/
+.env
+*.log
+
+# Soundscape browser tests
+node_modules/
+test-results/
+playwright-report/
+
+/automation-ui/target/
+/test-runs/
+/ci-logs/

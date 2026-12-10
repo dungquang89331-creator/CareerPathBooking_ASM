@@ -1,0 +1,33 @@
+/* Final audit: shared layout and expert cards, loaded after the three theme layers. */
+html:root:is([data-theme], :not([data-theme])) .expert-card {
+  background: rgba(var(--gg-tint), .94);
+  color: var(--gg-ink);
+  min-width: 0;
+}
+html:root:is([data-theme], :not([data-theme])) .expert-card :is(h3,p) {
+  color: var(--gg-ink);
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+html:root:is([data-theme], :not([data-theme])) .expert-card h3 {font-size: .94rem; font-weight: 700; margin:0 0 4px;}
+html:root:is([data-theme], :not([data-theme])) .expert-card p {font-size: .82rem; color: var(--gg-muted); margin:0;}
+html:root:is([data-theme], :not([data-theme])) .expert-card .mini-badge {color:#116344;}
+.expert-card .expert-copy {min-width:0; flex:1;}
+.expert-card .expert-avatar {flex-shrink:0;}
+/* The music player is fixed, so reserve room INSIDE the footer instead of below it. */
+html body:has(> .site-footer) {display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; padding-bottom:0;}
+html body:has(> .site-footer) > main {flex:1 0 auto; min-width:0;}
+html body:has(> .site-footer) > .site-footer {flex:none; margin-top:auto;}
+html body:has(> .site-footer):has(.cp-music, .cp-chat) > .site-footer {
+  padding-bottom: max(140px, calc(env(safe-area-inset-bottom) + 140px));
+}
+html body:has(> .site-footer) > .site-footer .footer-bottom {overflow-wrap:anywhere;}
+/* Clear enough width for long Vietnamese names and small screens. */
+@media(max-width:540px) {
+  .expert-grid {grid-template-columns:minmax(0,1fr);}
+  html body:has(> .site-footer):has(.cp-music,.cp-chat) > .site-footer {padding-bottom:max(144px, calc(env(safe-area-inset-bottom) + 144px));}
+  .cp-chat-panel {max-height:calc(100dvh - 145px);}
+}

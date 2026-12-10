@@ -1,0 +1,59 @@
+/* Professional profile only. Theme tokens are inherited from the existing Elite Six section. */
+html:root .cp-team .cp-professional-dialog {
+  width:min(1080px,calc(100% - 32px)); max-width:calc(100% - 32px);
+  max-height:min(88dvh,860px); padding:0; overflow:auto; overscroll-behavior:contain;
+  background:var(--team-chip); border:1px solid var(--team-edge); border-radius:26px;
+  color:var(--team-ink); animation:cp-profile-in .22s ease-out;
+}
+html:root .cp-team .cp-profile-header {
+  display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 24px;
+  position:sticky; top:0; z-index:2; background:var(--team-chip); border-bottom:1px solid var(--team-edge);
+  backdrop-filter:blur(12px);
+}
+html:root .cp-team .cp-profile-kicker {display:block; font-size:11px; font-weight:800;letter-spacing:.15em;color:var(--team-link);}
+html:root .cp-team .cp-profile-header h2 {margin:5px 0 0;font-size:clamp(20px,3vw,27px);color:var(--team-ink);line-height:1.2;overflow-wrap:anywhere;}
+html:root .cp-team .cp-profile-body {padding:22px;}
+html:root .cp-team .cp-profile-layout {display:grid;grid-template-columns:minmax(0,32fr) minmax(0,68fr);gap:22px;align-items:start;min-width:0;}
+html:root .cp-team .cp-profile-side {min-width:0;padding:15px;border:1px solid var(--team-edge);border-radius:20px;background:var(--team-card);}
+html:root .cp-team .cp-profile-portrait {height:clamp(190px,25vw,310px);display:grid;place-items:center;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,rgba(var(--profile-glow,20,125,255),.26),transparent 73%);}
+html:root .cp-team .cp-profile-portrait img {width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;object-position:center bottom;}
+html:root .cp-team .cp-profile-side h3 {font-size:22px;margin:16px 0 5px;color:var(--team-ink);}
+html:root .cp-team .cp-profile-side .cp-profile-role {font-size:14px;font-weight:700;color:var(--team-link);margin:0 0 16px;line-height:1.45;}
+html:root .cp-team .cp-profile-fact {display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--team-edge);}
+html:root .cp-team .cp-profile-fact > span {display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid var(--team-edge);border-radius:10px;color:var(--team-link);font-size:20px;background:var(--team-chip);}
+html:root .cp-team .cp-profile-fact small {display:block;color:var(--team-muted);font-size:12px;}
+html:root .cp-team .cp-profile-fact strong {display:block;color:var(--team-ink);font-size:15px;overflow-wrap:anywhere;}
+html:root .cp-team .cp-profile-content {min-width:0;padding:3px 0;}
+html:root .cp-team .cp-profile-tabs {display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:3px 3px 10px;scrollbar-width:thin;border-bottom:1px solid var(--team-edge);}
+html:root .cp-team .cp-profile-tab {flex:0 0 auto;white-space:nowrap;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--team-link);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+html:root .cp-team .cp-profile-tab[aria-selected="true"] {background:var(--team-card);border-color:var(--team-link);color:var(--team-ink);box-shadow:inset 0 1px 1px var(--team-edge);}
+html:root .cp-team .cp-profile-tab:focus-visible,html:root .cp-team [data-profile-panel]:focus-visible {outline:2px solid var(--team-link);outline-offset:2px;}
+html:root .cp-team [data-profile-panel] {padding:12px 4px 4px;min-height:230px;}
+html:root .cp-team [data-profile-panel][hidden] {display:none!important;}
+html:root .cp-team .cp-profile-content h4 {font-size:18px;color:var(--team-ink);margin:12px 0 8px;line-height:1.3;}
+html:root .cp-team .cp-profile-content p {font-size:15px;line-height:1.65;color:var(--team-muted);margin:7px 0 18px;overflow-wrap:anywhere;}
+html:root .cp-team .cp-profile-content .cp-profile-school {font-weight:800;color:var(--team-link);font-size:20px;}
+html:root .cp-team .cp-profile-content blockquote {padding:16px;border-left:3px solid var(--team-link);border-radius:0 12px 12px 0;margin:18px 0;background:var(--team-card);}
+html:root .cp-team .cp-profile-content blockquote span {font-size:12px;font-weight:800;color:var(--team-link);}
+html:root .cp-team .cp-profile-content blockquote p {font-style:italic;margin:5px 0;color:var(--team-ink);}
+html:root .cp-team .cp-profile-list {list-style:none;padding:0;display:grid;gap:8px;margin:10px 0 18px;}
+html:root .cp-team .cp-profile-list li {position:relative;padding:10px 12px 10px 28px;background:var(--team-card);border:1px solid var(--team-edge);border-radius:10px;color:var(--team-ink);font-size:14px;overflow-wrap:anywhere;}
+html:root .cp-team .cp-profile-list li::before {content:'✦';position:absolute;left:10px;color:var(--team-link);}
+html:root .cp-team .cp-profile-timeline {list-style:none;margin:12px 0 18px 7px;padding:0 0 0 22px;border-left:2px solid var(--team-link);}
+html:root .cp-team .cp-profile-timeline li {position:relative;padding:8px 0;color:var(--team-ink);font-size:14px;}
+html:root .cp-team .cp-profile-timeline li::before {content:'';position:absolute;left:-28px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--team-link);border:2px solid var(--team-chip);}
+html:root .cp-team .cp-profile-skills {list-style:none;display:flex;flex-wrap:wrap;gap:9px;padding:0;margin:15px 0 24px;}
+html:root .cp-team .cp-profile-skills li {padding:9px 12px;border:1px solid var(--team-edge);border-radius:99px;background:var(--team-card);color:var(--team-link);font-size:14px;font-weight:700;overflow-wrap:anywhere;max-width:100%;}
+html:root .cp-team .cp-profile-content .cp-profile-demo {padding:10px 12px;margin:16px 0 0;border:1px solid var(--team-edge);border-radius:10px;background:var(--team-card);font-size:12px;line-height:1.55;color:var(--team-muted);}
+html:root[data-theme="premium"] .cp-team .cp-profile-portrait {background:radial-gradient(ellipse at 50% 35%,rgba(220,229,237,.9),rgba(var(--profile-glow,217,182,108),.17) 45%,transparent 75%);}
+html:root .cp-team .cp-team-details .cp-profile-layout {grid-template-columns:minmax(0,1fr);margin-top:14px;}
+@keyframes cp-profile-in {from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@media(max-width:760px){
+ html:root .cp-team .cp-professional-dialog {width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:90dvh;border-radius:18px;}
+ html:root .cp-team .cp-profile-header {padding:12px 14px;}
+ html:root .cp-team .cp-profile-body {padding:12px;}
+ html:root .cp-team .cp-profile-layout {grid-template-columns:minmax(0,1fr);gap:12px;}
+ html:root .cp-team .cp-profile-portrait {height:210px;}
+ html:root .cp-team [data-profile-panel] {min-height:0;}
+}
+@media(prefers-reduced-motion:reduce){html:root .cp-team .cp-professional-dialog{animation:none;}}

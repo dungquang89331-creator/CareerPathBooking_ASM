@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="09 - Web + Selenium All" type="CompoundRunConfigurationType" factoryName="Compound Run Configuration">
+    <toRun name="01 - Website CareerPathBooking" type="Application" />
+    <toRun name="08 - Selenium All 20 Cases" type="TestNG" />
+    <method v="2" />
+  </configuration>
+</component>

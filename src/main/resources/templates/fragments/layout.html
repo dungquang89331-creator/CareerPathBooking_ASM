@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CareerPath – Hệ thống đặt lịch tư vấn học tập và nghề nghiệp">
+  <meta name="theme-color" content="#0b1531">
+  <meta name="cp-default-theme" content="default" th:content="${defaultTheme}">
+  <meta name="cp-context" content="/" th:content="@{/}">
+  <meta name="csrf-token" th:content="${session.csrfToken}">
+  <title th:text="${pageTitle} + ' | CareerPath'">CareerPath</title>
+  <link th:href="@{/css/fonts.css}" rel="stylesheet">
+  <link th:href="@{/vendor/bootstrap/bootstrap.min.css}" rel="stylesheet">
+  <script>
+    // Read theme before first paint; safely ignore disabled localStorage.
+    var _cpThemes=['default','elegant','premium'];
+    var _cpDefault=document.querySelector('meta[name=cp-default-theme]').content;
+    if (!_cpThemes.includes(_cpDefault)) _cpDefault='default';
+    document.documentElement.dataset.defaultTheme=_cpDefault;
+    try { var _cpTheme=localStorage.getItem('careerpath.theme.v1');
+      document.documentElement.dataset.theme=_cpThemes.includes(_cpTheme)?_cpTheme:_cpDefault;
+    } catch (_) { document.documentElement.dataset.theme=_cpDefault; }
+  </script>
+  <link th:href="@{/css/app.css}" rel="stylesheet">
+  <link th:href="@{/css/themes.css}" rel="stylesheet">
+  <link th:href="@{/css/theme-buttons.css}" rel="stylesheet">
+  <link th:href="@{/css/chatbot.css}" rel="stylesheet">
+  <link th:href="@{/css/galaxy-glass.css(v='20261205-2')}" rel="stylesheet">
+  <link th:href="@{/css/navbar-account-buttons.css}" rel="stylesheet">
+  <link th:href="@{/css/consultant-team.css(v='20261205-six-profile4')}" rel="stylesheet">
+  <link th:href="@{/css/navbar-responsive.css(v='20261210-repair1')}" rel="stylesheet">
+  <link th:href="@{/css/premium-champagne.css(v='20261205-gold1')}" rel="stylesheet">
+  <link th:href="@{/css/brand-monogram.css(v='20261205-logo1')}" rel="stylesheet">
+  <link th:href="@{/css/consultant-profile.css(v='20261205-profile4')}" rel="stylesheet">
+  <link th:href="@{/css/music-player.css}" rel="stylesheet">
+  <link th:href="@{/css/final-polish.css(v='20261207-1')}" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/portal.css(v='20261210-repair1')}">
+  <link rel="stylesheet" th:href="@{/css/controls.css(v='20261210-student2')}">
+  <link rel="stylesheet" th:href="@{/css/booking-flow.css(v='20261210-repair1')}">
+  <script defer th:src="@{/js/form-display.js(v='20261210-repair1')}"></script>
+  <script defer th:src="@{/js/portal.js(v='1208')}"></script>
+  <script defer th:src="@{/js/consultant-team.js(v='20261205-six-profile4')}"></script>
+  <script defer th:src="@{/js/theme-manager.js}"></script>
+  <script defer th:src="@{/js/app.js(v='20261210-repair1')}"></script>
+  <script defer th:src="@{/js/interaction-effects.js}"></script>
+  <script defer th:src="@{/js/loader.js}"></script>
+  <script defer th:src="@{/js/chatbot.js}"></script>
+  <script defer th:src="@{/js/galaxy-glass.js}"></script>
+  <script defer th:src="@{/js/audio-visualizer.js}"></script>
+  <script defer th:src="@{/js/music-player.js}"></script>
+  <template th:replace="~{fragments/music-player :: soundscape}"></template>
+</head>
+<nav class="site-nav" th:fragment="nav" id="siteNav">
+  <div class="container nav-flex">
+    <a class="brand" th:href="@{/home/index}"><span class="cp-monogram" aria-hidden="true"><img th:src="@{/images/careerpath-monogram.png}" alt="" width="31" height="31"></span><span>career<span class="brand-highlight">path.</span></span></a>
+    <button type="button" class="nav-toggle" aria-label="Mở menu" aria-controls="mainMenu navActions" aria-expanded="false" data-mobile-toggle>☰</button>
+    <div class="nav-items" id="mainMenu">
+      <a th:href="@{/home/index}" th:text="#{nav.home}">Trang chủ</a>
+      <a th:href="@{/consultation/list}" th:text="#{nav.packages}">Gói tư vấn</a>
+      <a th:href="@{/home/about}" th:text="#{nav.about}">Giới thiệu</a>
+      <a th:href="@{/home/help}" th:text="#{nav.help}">Trợ giúp</a>
+      <a th:href="@{/home/contact}" th:text="#{nav.contact}">Liên hệ</a>
+    </div>
+    <div class="nav-actions" id="navActions"><div class="theme-control theme-switcher theme-switcher--header" role="group" aria-label="Chọn phong cách giao diện" style="--cp-sketchy-filter:url(#cp-theme-sketchy)">
+  <svg class="sketchy-filter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" focusable="false" width="0" height="0">
+    <filter id="cp-theme-sketchy" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence baseFrequency="0.025" numOctaves="2" seed="4" result="turbulence"/><feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+  <button class="theme-choice theme-btn-default" type="button" data-theme-option="default" aria-pressed="true" title="Giao diện mặc định - xanh pastel">
+    <span class="default-shine" aria-hidden="true"></span><span class="theme-btn-label" th:text="#{repair.theme.default}">Mặc định</span>
+  </button>
+  <button class="theme-choice theme-btn-elegant prismatic-btn-root" type="button" data-theme-option="elegant" aria-pressed="false" title="Giao diện thanh lịch - cầu vồng Prismatic">
+    <span class="prismatic-btn-wrap"><span class="prismatic-glow" aria-hidden="true"></span><span class="prismatic-btn"><span class="feet-doodles" aria-hidden="true"></span><span class="prismatic-reflection" aria-hidden="true"></span><span class="prismatic-shimmer" aria-hidden="true"></span><span class="prismatic-label" th:text="#{repair.theme.elegant}">Thanh lịch</span><span class="doodle-underline" aria-hidden="true"></span></span></span>
+  </button>
+  <button class="theme-choice theme-btn-premium" type="button" data-theme-option="premium" aria-pressed="false" title="Giao diện cao cấp - Champagne Gold">
+    <span class="btn-wrapper">
+        <span class="gradient-layer" style="--layer:0;--delay:-0.00s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:1;--delay:-0.53s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:2;--delay:-1.06s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:3;--delay:-1.59s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:4;--delay:-2.12s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:5;--delay:-2.65s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:6;--delay:-3.18s" aria-hidden="true"></span>
+      <span class="light" aria-hidden="true"></span><span class="text-overlay" th:text="#{repair.theme.premium}">Cao cấp</span>
+    </span>
+  </button>
+</div>
+      <a class="lang-switch" href="?lang=vi" title="Tiếng Việt">VI</a><span class="muted">/</span><a class="lang-switch" href="?lang=en" title="English">EN</a>
+      <a class="cart-link" th:href="@{/cart/index}" aria-label="Giỏ đặt lịch" th:attr="aria-label=|Giỏ đặt lịch, ${cartCount} buổi|" title="Giỏ đặt lịch">
+        <svg class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span th:text="${cartCount}">0</span>
+      </a>
+      <a class="btn btn-small btn-outline" th:if="${currentAccount==null}" th:href="@{/auth/login}" th:text="#{nav.login}">Đăng nhập</a>
+      <details class="cp-profile" th:if="${currentAccount!=null}">
+        <summary th:text="#{repair.profile}">Hồ sơ ▾</summary><div class="cp-panel">
+        <strong th:text="|${currentAccount.fullname} (@${currentAccount.username})|"></strong>
+        <span th:text="${currentRole=='CONSULTANT'} ? #{repair.role.consultant} : (${currentRole=='ADMIN'} ? #{repair.role.admin} : #{repair.role.customer})"></span>
+        <a th:href="@{/account/profile}" th:text="#{repair.personal}">Thông tin cá nhân</a>
+        <a th:href="@{/booking/list}" th:text="#{repair.mybookings}">Lịch tôi đã đặt</a>
+        <a th:if="${currentRole=='CONSULTANT'}" th:href="@{/consultant/schedule}" th:text="#{repair.schedule}">Lịch làm việc</a>
+        <a th:if="${currentRole=='CONSULTANT'}" th:href="@{/consultant/students}" th:text="#{repair.student.title}"></a><a th:if="${currentRole=='ADMIN'}" th:href="@{/admin/dashboard}" th:text="#{repair.admin}">Quản trị</a>
+
+        <form th:action="@{/auth/logout}" method="post"><input type="hidden" name="_csrf" th:value="${session.csrfToken}"><button class="link-btn" type="submit" th:text="#{repair.logout}">Đăng xuất</button></form>
+      </div></details>
+    </div>
+  </div>
+</nav>
+<ol class="booking-steps" th:fragment="bookingSteps(step)" aria-label="Các bước đặt lịch">
+  <li th:attr="aria-current=${step == 1 ? 'step' : null}" th:classappend="${step == 2 ? 'done' : ''}"><span>1</span>Chọn lịch</li>
+  <li th:attr="aria-current=${step == 2 ? 'step' : null}"><span>2</span>Xác nhận</li>
+</ol>
+<svg th:fragment="binIcon" class="flow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+<div th:fragment="alerts" class="container alert-wrap" aria-live="polite">
+  <div class="alert success" role="status" th:if="${success}" th:text="${success}"></div>
+  <div class="alert error" role="alert" th:if="${error}" th:text="${error}"></div>
+</div>
+<footer th:fragment="footer" class="site-footer"><div class="container footer-grid">
+  <div><a class="brand" th:href="@{/home/index}"><span class="cp-monogram" aria-hidden="true"><img th:src="@{/images/careerpath-monogram.png}" alt="" width="31" height="31"></span><span>career<span class="brand-highlight">path.</span></span></a><p th:text="#{repair.footer.desc}">Đồng hành cùng sinh viên trên hành trình học tập và phát triển nghề nghiệp.</p></div>
+  <div><h4 th:text="#{repair.explore}">Khám phá</h4><a th:href="@{/consultation/list}" th:text="#{repair.packages}">Gói tư vấn</a><a th:href="@{/home/about}" th:text="#{repair.about}">Về CareerPath</a><a th:href="@{/home/help}" th:text="#{repair.faq}">Câu hỏi thường gặp</a></div>
+  <div><h4><a th:href="@{/home/contact}" th:text="#{repair.contact}">Liên hệ</a></h4><a th:if="${!#strings.isEmpty(contactEmail)}" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}">Email</a><a th:if="${!#strings.isEmpty(facebookUrl)}" th:href="${facebookUrl}" target="_blank" rel="noopener noreferrer">Facebook</a><a th:if="${!#strings.isEmpty(zaloUrl)}" th:href="${zaloUrl}" target="_blank" rel="noopener noreferrer">Zalo</a><a th:if="${!#strings.isEmpty(mapUrl)}" th:href="${mapUrl}" target="_blank" rel="noopener noreferrer">Google Maps</a><p th:if="${#strings.isEmpty(contactEmail) and #strings.isEmpty(facebookUrl) and #strings.isEmpty(zaloUrl) and #strings.isEmpty(mapUrl)}" th:text="#{repair.contact.pending}">Thông tin liên hệ đang được cập nhật.</p></div>
+</div><div class="container footer-bottom">© 2026 CareerPath Booking Portal · Dự án học tập FPT Polytechnic</div></footer>
+<aside th:fragment="adminNav" class="admin-sidebar">
+  <a class="brand" th:href="@{/admin/dashboard}"><span class="cp-monogram" aria-hidden="true"><img th:src="@{/images/careerpath-monogram.png}" alt="" width="31" height="31"></span><span>career<span class="brand-highlight">path.</span></span></a>
+  <div class="side-label">MANAGEMENT</div><div class="theme-control theme-switcher theme-switcher--sidebar" role="group" aria-label="Chọn phong cách giao diện" style="--cp-sketchy-filter:url(#cp-theme-sketchy-admin)">
+  <svg class="sketchy-filter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" focusable="false" width="0" height="0">
+    <filter id="cp-theme-sketchy-admin" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence baseFrequency="0.025" numOctaves="2" seed="4" result="turbulence"/><feDisplacementMap in="SourceGraphic" in2="turbulence" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </svg>
+  <button class="theme-choice theme-btn-default" type="button" data-theme-option="default" aria-pressed="true" title="Giao diện mặc định - xanh pastel">
+    <span class="default-shine" aria-hidden="true"></span><span class="theme-btn-label" th:text="#{repair.theme.default}">Mặc định</span>
+  </button>
+  <button class="theme-choice theme-btn-elegant prismatic-btn-root" type="button" data-theme-option="elegant" aria-pressed="false" title="Giao diện thanh lịch - cầu vồng Prismatic">
+    <span class="prismatic-btn-wrap"><span class="prismatic-glow" aria-hidden="true"></span><span class="prismatic-btn"><span class="feet-doodles" aria-hidden="true"></span><span class="prismatic-reflection" aria-hidden="true"></span><span class="prismatic-shimmer" aria-hidden="true"></span><span class="prismatic-label" th:text="#{repair.theme.elegant}">Thanh lịch</span><span class="doodle-underline" aria-hidden="true"></span></span></span>
+  </button>
+  <button class="theme-choice theme-btn-premium" type="button" data-theme-option="premium" aria-pressed="false" title="Giao diện cao cấp - Champagne Gold">
+    <span class="btn-wrapper">
+        <span class="gradient-layer" style="--layer:0;--delay:-0.00s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:1;--delay:-0.53s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:2;--delay:-1.06s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:3;--delay:-1.59s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:4;--delay:-2.12s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:5;--delay:-2.65s" aria-hidden="true"></span>
+        <span class="gradient-layer" style="--layer:6;--delay:-3.18s" aria-hidden="true"></span>
+      <span class="light" aria-hidden="true"></span><span class="text-overlay" th:text="#{repair.theme.premium}">Cao cấp</span>
+    </span>
+  </button>
+</div>
+  <a th:href="@{/admin/dashboard}">◫ Tổng quan</a>
+  <a th:href="@{/admin/category/index}">▦ Loại tư vấn</a>
+  <a th:href="@{/admin/package/index}">▤ Gói tư vấn</a>
+  <a th:href="@{/admin/consultant/index}">♙ Chuyên viên</a>
+  <a th:href="@{/admin/account/index}">♧ Tài khoản</a>
+  <a th:href="@{/admin/booking/index}">▣ Lịch đặt</a>
+  <a th:href="@{/admin/report/index}">▥ Thống kê</a>
+  <a th:href="@{/admin/ai}">✦ Kho kiến thức AI</a>
+  <a th:href="@{/admin/report/notifications}">✉ Thông báo</a>
+  <hr><a th:href="@{/home/index}">← Về website</a>
+  <a th:href="@{/account/profile}">Hồ sơ của tôi</a>
+  <form method="post" th:action="@{/auth/logout}"><input type="hidden" name="_csrf" th:value="${session.csrfToken}"><button class="link-btn" type="submit" th:text="#{repair.logout}">Đăng xuất</button></form>
+</aside>
+</html>

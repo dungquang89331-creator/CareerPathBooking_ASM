@@ -1,0 +1,194 @@
+name: CareerPathBooking Automation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: UI test suite
+        required: true
+        default: full
+        type: choice
+        options: [full, smoke]
+permissions:
+  contents: read
+concurrency:
+  group: careerpath-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  assignment-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DB_URL: 'jdbc:sqlserver://127.0.0.1:1433;databaseName=CareerPathBooking_ASM_TEST;encrypt=true;trustServerCertificate=true'
+      DB_USER: sa
+      DB_PASSWORD: 'CI_Only_Test_2026!'
+      SPRING_PROFILES_ACTIVE: local-demo
+      RUN_SQL_INTEGRATION_TEST: 'true'
+      MAIL_ENABLED: 'false'
+      ZALO_ENABLED: 'false'
+      REMINDER_ENABLED: 'false'
+      GEMINI_API_KEY: ''
+      PORT: '8081'
+      TZ: Asia/Ho_Chi_Minh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: '**/pom.xml'
+      - name: Prepare result directories
+        run: mkdir -p ci-logs/rulechecks ci-logs/junit ci-logs/smoke ci-logs/testng
+      - name: Run standalone business rule checks
+        id: rules
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash asm/tools/run-rule-checks.sh
+      - name: Preserve standalone results
+        if: always()
+        run: |
+          mkdir -p ci-logs/rulechecks
+          if [ -f target/asm-rule-checks/results.tsv ]; then cp target/asm-rule-checks/results.tsv ci-logs/rulechecks/; fi
+      - name: Start isolated SQL Server
+        id: sql
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name cp-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD="$DB_PASSWORD" -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          SQLCMD=''
+          for i in $(seq 1 60); do
+            SQLCMD=$(docker exec cp-sql sh -c 'if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then echo /opt/mssql-tools18/bin/sqlcmd; elif [ -x /opt/mssql-tools/bin/sqlcmd ]; then echo /opt/mssql-tools/bin/sqlcmd; fi' 2>/dev/null || true)
+            if [ -n "$SQLCMD" ] && docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
+            sleep 3
+          done
+          test -n "$SQLCMD"
+          docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -Q 'SELECT 1'
+          docker cp CareerPathBooking_ASM_TEST.sql cp-sql:/tmp/base.sql
+          docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -f 65001 -i /tmp/base.sql 2>&1 | tee ci-logs/sql-base.log
+      - name: All JUnit unit MVC and SQL integration tests
+        id: junit
+        continue-on-error: true
+        run: |
+          mvn -B -ntp clean test
+          java asm/tools/CollectResults.java --verify-junit target/surefire-reports asm/reporting/test-case-map.tsv
+      - name: Preserve JUnit XML and reports
+        if: always()
+        run: |
+          mkdir -p ci-logs/junit
+          if [ -d target/surefire-reports ]; then cp -a target/surefire-reports/. ci-logs/junit/; fi
+      - name: Build application and wait until website is ready
+        id: web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -Dmaven.test.skip=true package
+          nohup java -jar target/CareerPathBooking-1.0.0.jar > ci-logs/server.log 2>&1 &
+          echo $! > ci-logs/server.pid
+          for i in $(seq 1 90); do
+            if curl -fsS --max-time 5 http://127.0.0.1:8081/system/status > ci-logs/health.json && grep -q 'CareerPath Booking Portal' ci-logs/health.json && grep -Eq '"uiTestDatabase"[[:space:]]*:[[:space:]]*true' ci-logs/health.json && curl -fsS --max-time 10 http://127.0.0.1:8081/home/index > ci-logs/home.html && grep -q 'cp-context' ci-logs/home.html; then exit 0; fi
+            if ! kill -0 "$(cat ci-logs/server.pid)" 2>/dev/null; then tail -n 100 ci-logs/server.log; exit 1; fi
+            sleep 2
+          done
+          tail -n 100 ci-logs/server.log
+          exit 1
+      - name: Check browser
+        run: google-chrome --version
+      - name: Run 5 Smoke TestNG cases
+        id: smoke
+        continue-on-error: true
+        run: |
+          mvn -B -ntp -f automation-ui/pom.xml -Dui.suite=testng-smoke.xml -Dui.headless=true -Dui.allowWrites=false clean test
+          java asm/tools/CollectResults.java --verify-ui automation-ui/target/ui-results.tsv asm/reporting/test-case-map.tsv smoke
+      - name: Preserve smoke evidence before full suite
+        if: always()
+        run: |
+          mkdir -p ci-logs/smoke
+          if [ -d automation-ui/target/surefire-reports ]; then cp -a automation-ui/target/surefire-reports ci-logs/smoke/reports; fi
+          if [ -d automation-ui/target/screenshots ]; then cp -a automation-ui/target/screenshots ci-logs/smoke/; fi
+          if [ -f automation-ui/target/ui-results.tsv ]; then cp automation-ui/target/ui-results.tsv ci-logs/smoke/; fi
+      - name: Run all 20 Selenium TestNG cases
+        id: full
+        if: ${{ success() && steps.smoke.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.suite == 'full') }}
+        continue-on-error: true
+        run: |
+          mvn -B -ntp -f automation-ui/pom.xml -Dui.suite=testng.xml -Dui.headless=true -Dui.allowWrites=true clean test
+          java asm/tools/CollectResults.java --verify-ui automation-ui/target/ui-results.tsv asm/reporting/test-case-map.tsv full
+      - name: Preserve full UI evidence
+        if: ${{ always() && steps.full.outcome != 'skipped' && steps.full.outcome != '' }}
+        run: |
+          mkdir -p ci-logs/testng
+          if [ -d automation-ui/target/surefire-reports ]; then cp -a automation-ui/target/surefire-reports ci-logs/testng/reports; fi
+          if [ -d automation-ui/target/screenshots ]; then cp -a automation-ui/target/screenshots ci-logs/testng/; fi
+          if [ -f automation-ui/target/ui-results.tsv ]; then cp automation-ui/target/ui-results.tsv ci-logs/testng/; fi
+      - name: Collect real results by test-case ID
+        if: always()
+        env:
+          RULES_RESULT: ${{ steps.rules.outcome }}
+          SQL_RESULT: ${{ steps.sql.outcome }}
+          JUNIT_RESULT: ${{ steps.junit.outcome }}
+          WEB_RESULT: ${{ steps.web.outcome }}
+          SMOKE_RESULT: ${{ steps.smoke.outcome }}
+          FULL_RESULT: ${{ steps.full.outcome }}
+        shell: bash
+        run: |
+          mkdir -p ci-logs
+          printf 'Phase\tStatus\tDetail\n' > ci-logs/phase-status.tsv
+          phase() {
+            status=BLOCKED
+            case "$2" in success) status=PASS;; failure) status=FAIL;; esac
+            printf '%s\t%s\t%s\n' "$1" "$status" "${2:-not executed}" >> ci-logs/phase-status.tsv
+          }
+          phase rulechecks "$RULES_RESULT"
+          phase sql "$SQL_RESULT"
+          phase junit "$JUNIT_RESULT"
+          phase website "$WEB_RESULT"
+          phase smoke "$SMOKE_RESULT"
+          phase testng "$FULL_RESULT"
+          java asm/tools/CollectResults.java ci-logs asm/reporting/test-case-map.tsv
+          cat ci-logs/Test_Execution_Report.md >> "$GITHUB_STEP_SUMMARY"
+          docker logs cp-sql > ci-logs/sqlserver.log 2>&1 || true
+      - name: Upload JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: ci-logs/junit/
+          if-no-files-found: warn
+      - name: Upload TestNG reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testng-ui-report
+          path: |
+            ci-logs/smoke/
+            ci-logs/testng/
+          if-no-files-found: warn
+      - name: Upload combined test results and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment-results
+          path: ci-logs/
+          if-no-files-found: warn
+      - name: Fail workflow if any required test stage failed or was skipped
+        if: always()
+        env:
+          RULES_RESULT: ${{ steps.rules.outcome }}
+          SQL_RESULT: ${{ steps.sql.outcome }}
+          JUNIT_RESULT: ${{ steps.junit.outcome }}
+          WEB_RESULT: ${{ steps.web.outcome }}
+          SMOKE_RESULT: ${{ steps.smoke.outcome }}
+          FULL_RESULT: ${{ steps.full.outcome }}
+          REQUESTED_SUITE: ${{ inputs.suite || 'full' }}
+        run: |
+          if [ "$RULES_RESULT" != success ] || [ "$SQL_RESULT" != success ] || [ "$JUNIT_RESULT" != success ] || [ "$WEB_RESULT" != success ] || [ "$SMOKE_RESULT" != success ]; then exit 1; fi
+          if [ "$REQUESTED_SUITE" != smoke ]; then test "$FULL_RESULT" = success; fi
+      - name: Stop test services
+        if: always()
+        run: |
+          if [ -f ci-logs/server.pid ]; then kill "$(cat ci-logs/server.pid)" || true; fi
+          docker rm -f cp-sql || true

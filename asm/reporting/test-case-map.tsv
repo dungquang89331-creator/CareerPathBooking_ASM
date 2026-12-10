@@ -1,0 +1,329 @@
+ID	Class	Method	Level
+UT-001	AsmBusinessRulesTest	check	Unit
+UT-002	AsmBusinessRulesTest	check	Unit
+UT-003	AsmBusinessRulesTest	check	Unit
+UT-004	AsmBusinessRulesTest	check	Unit
+UT-005	AsmBusinessRulesTest	check	Unit
+UT-006	AsmBusinessRulesTest	check	Unit
+UT-007	AsmBusinessRulesTest	check	Unit
+UT-008	AsmBusinessRulesTest	check	Unit
+UT-009	AsmBusinessRulesTest	check	Unit
+UT-010	AsmBusinessRulesTest	check	Unit
+UT-011	AsmBusinessRulesTest	check	Unit
+UT-012	AsmBusinessRulesTest	check	Unit
+UT-013	AsmBusinessRulesTest	check	Unit
+UT-014	AsmBusinessRulesTest	check	Unit
+UT-015	AsmBusinessRulesTest	check	Unit
+UT-016	AsmBusinessRulesTest	check	Unit
+UT-017	AsmBusinessRulesTest	check	Unit
+UT-018	AsmBusinessRulesTest	check	Unit
+UT-019	AsmBusinessRulesTest	check	Unit
+UT-020	AsmBusinessRulesTest	check	Unit
+UT-021	AsmBusinessRulesTest	check	Unit
+UT-022	AsmBusinessRulesTest	check	Unit
+UT-023	AsmBusinessRulesTest	check	Unit
+UT-024	AsmBusinessRulesTest	check	Unit
+UT-025	AsmBusinessRulesTest	check	Unit
+UT-026	AsmBusinessRulesTest	check	Unit
+UT-027	AsmBusinessRulesTest	check	Unit
+UT-028	AsmBusinessRulesTest	check	Unit
+UT-029	AsmBusinessRulesTest	check	Unit
+UT-030	AsmBusinessRulesTest	check	Unit
+UT-031	AsmBusinessRulesTest	check	Unit
+UT-032	AsmBusinessRulesTest	check	Unit
+UT-033	AsmBusinessRulesTest	check	Unit
+UT-034	AsmBusinessRulesTest	check	Unit
+UT-035	AsmBusinessRulesTest	check	Unit
+UT-036	AsmBusinessRulesTest	check	Unit
+UT-037	AsmBusinessRulesTest	check	Unit
+UT-038	AsmBusinessRulesTest	check	Unit
+UT-039	AsmBusinessRulesTest	check	Unit
+UT-040	AsmBusinessRulesTest	check	Unit
+UT-041	AsmBusinessRulesTest	check	Unit
+UT-042	AsmBusinessRulesTest	check	Unit
+UT-043	AsmBusinessRulesTest	check	Unit
+UT-044	AsmBusinessRulesTest	check	Unit
+UT-045	AsmBusinessRulesTest	check	Unit
+UT-046	AsmBusinessRulesTest	check	Unit
+UT-047	AsmBusinessRulesTest	check	Unit
+UT-048	AsmBusinessRulesTest	check	Unit
+UT-049	AsmBusinessRulesTest	check	Unit
+UT-050	AsmBusinessRulesTest	check	Unit
+UT-051	AsmBusinessRulesTest	check	Unit
+UT-052	AsmBusinessRulesTest	check	Unit
+UT-053	AsmBusinessRulesTest	check	Unit
+UT-054	AsmBusinessRulesTest	check	Unit
+UT-055	AsmBusinessRulesTest	check	Unit
+UT-056	AsmBusinessRulesTest	check	Unit
+UT-057	AsmBusinessRulesTest	check	Unit
+UT-058	AsmBusinessRulesTest	check	Unit
+UT-059	AsmBusinessRulesTest	check	Unit
+UT-060	AsmBusinessRulesTest	check	Unit
+UT-061	AsmBusinessRulesTest	check	Unit
+UT-062	AsmBusinessRulesTest	check	Unit
+UT-063	AsmBusinessRulesTest	check	Unit
+UT-064	AsmBusinessRulesTest	check	Unit
+UT-065	AsmBusinessRulesTest	check	Unit
+UT-066	AsmBusinessRulesTest	check	Unit
+UT-067	AsmBusinessRulesTest	check	Unit
+UT-068	AsmBusinessRulesTest	check	Unit
+MVC-001	AsmControllerTest	signupGet	MVC slice / mock
+MVC-002	AsmControllerTest	signupInvalid	MVC slice / mock
+MVC-003	AsmControllerTest	signupValid	MVC slice / mock
+MVC-004	AsmControllerTest	duplicate	MVC slice / mock
+MVC-005	AsmControllerTest	loginBlank	MVC slice / mock
+MVC-006	AsmControllerTest	loginRateLimited	MVC slice / mock
+MVC-007	AsmControllerTest	categoryList	MVC slice / mock
+MVC-008	AsmControllerTest	categorySaveInvalid	MVC slice / mock
+MVC-009	AsmControllerTest	categorySaveValid	MVC slice / mock
+MVC-010	AsmControllerTest	categoryDeleteBlocked	MVC slice / mock
+MVC-011	AsmControllerTest	categoryDelete	MVC slice / mock
+MVC-012	AsmControllerTest	categoryEdit	MVC slice / mock
+SVC-001	ConsultantStudentServiceTest	scopedListNeverUsesGlobalQuery	Unit service / mock
+SVC-002	ConsultantStudentServiceTest	unauthorizedDetailDenied	Unit service / mock
+SVC-003	ConsultantStudentServiceTest	disablePreservesHistoryAndRevokesOldStamp	Unit service / mock
+SVC-004	ConsultantStudentServiceTest	multipleAdvisorsCannotDisable	Unit service / mock
+SVC-005	ConsultantStudentServiceTest	paidOrActiveCannotDisable	Unit service / mock
+SVC-006	ConsultantStudentServiceTest	adminCannotBeDisabledByAdvisor	Unit service / mock
+UI-001	SmokeTest	home	System / E2E
+UI-002	LoginUITest	customerLogin	System / E2E
+UI-003	LoginUITest	adminLogin	System / E2E
+UI-004	LoginUITest	badPassword	System / E2E
+UI-005	LoginUITest	emptyUsername	System / E2E
+UI-006	RegisterUITest	registerAndLogin	System / E2E
+UI-007	RegisterUITest	duplicateUser	System / E2E
+UI-008	RegisterUITest	invalidEmail	System / E2E
+UI-009	RegisterUITest	mismatchedConfirm	System / E2E
+UI-010	AuthorizationTest	customerDeniedAdmin	System / E2E
+UI-011	SmokeTest	publicCatalog	System / E2E
+UI-012	CategoryCRUDTest	categoryLifecycle	System / E2E
+UI-013	CategoryCRUDTest	blankCategory	System / E2E
+UI-014	CategoryCRUDTest	linkedCategoryCannotDelete	System / E2E
+UI-015	LoginUITest	consultantLogin	System / E2E
+UI-016	AuthorizationTest	guestDeniedAdmin	System / E2E
+UI-017	LoginUITest	logout	System / E2E
+UI-018	AuthorizationTest	customerDeniedStudentManagement	System / E2E
+UI-019	AuthorizationTest	consultantOfferRedirect	System / E2E
+UI-020	AuthorizationTest	consultantCannotOpenAdmin	System / E2E
+MAN-001			System / API / SQL
+MAN-002			System / API / SQL
+MAN-003			System / API / SQL
+MAN-004			System / API / SQL
+MAN-005			System / API / SQL
+MAN-006			System / API / SQL
+MAN-007			System / API / SQL
+MAN-008			System / API / SQL
+MAN-009			System / API / SQL
+MAN-010			System / API / SQL
+MAN-011			System / API / SQL
+MAN-012			System / API / SQL
+MAN-013			System / API / SQL
+MAN-014			System / API / SQL
+MAN-015			System / API / SQL
+MAN-016			System / API / SQL
+MAN-017			System / API / SQL
+MAN-018			System / API / SQL
+MAN-019			System / API / SQL
+MAN-020			System / API / SQL
+MAN-021			System / API / SQL
+MAN-022			System / API / SQL
+MAN-023			System / API / SQL
+MAN-024			System / API / SQL
+MAN-025			System / API / SQL
+MAN-026			System / API / SQL
+MAN-027			System / API / SQL
+MAN-028			System / API / SQL
+MAN-029			System / API / SQL
+MAN-030			System / API / SQL
+MAN-031			System / API / SQL
+MAN-032			System / API / SQL
+MAN-033			System / API / SQL
+MAN-034			System / API / SQL
+MAN-035			System / API / SQL
+MAN-036			System / API / SQL
+MAN-037			System / API / SQL
+MAN-038			System / API / SQL
+MAN-039			System / API / SQL
+MAN-040			System / API / SQL
+MAN-041			System / API / SQL
+MAN-042			System / API / SQL
+MAN-043			System / API / SQL
+MAN-044			System / API / SQL
+MAN-045			System / API / SQL
+MAN-046			System / API / SQL
+MAN-047			System / API / SQL
+MAN-048			System / API / SQL
+MAN-049			System / API / SQL
+MAN-050			System / API / SQL
+MAN-051			System / API / SQL
+MAN-052			System / API / SQL
+MAN-053			System / API / SQL
+MAN-054			System / API / SQL
+MAN-055			System / API / SQL
+MAN-056			System / API / SQL
+MAN-057			System / API / SQL
+MAN-058			System / API / SQL
+MAN-059			System / API / SQL
+MAN-060			System / API / SQL
+MAN-061			System / API / SQL
+MAN-062			System / API / SQL
+MAN-063			System / API / SQL
+MAN-064			System / API / SQL
+MAN-065			System / API / SQL
+MAN-066			System / API / SQL
+MAN-067			System / API / SQL
+MAN-068			System / API / SQL
+MAN-069			System / API / SQL
+MAN-070			System / API / SQL
+MAN-071			System / API / SQL
+MAN-072			System / API / SQL
+MAN-073			System / API / SQL
+MAN-074			System / API / SQL
+MAN-075			System / API / SQL
+MAN-076			System / API / SQL
+MAN-077			System / API / SQL
+MAN-078			System / API / SQL
+MAN-079			System / API / SQL
+MAN-080			System / API / SQL
+MAN-081			System / API / SQL
+MAN-082			System / API / SQL
+MAN-083			System / API / SQL
+MAN-084			System / API / SQL
+MAN-085			System / API / SQL
+MAN-086			System / API / SQL
+MAN-087			System / API / SQL
+MAN-088			System / API / SQL
+MAN-089			System / API / SQL
+MAN-090			System / API / SQL
+MAN-091			System / API / SQL
+MAN-092			System / API / SQL
+MAN-093			System / API / SQL
+MAN-094			System / API / SQL
+MAN-095			System / API / SQL
+MAN-096			System / API / SQL
+MAN-097			System / API / SQL
+MAN-098			System / API / SQL
+MAN-099			System / API / SQL
+MAN-100			System / API / SQL
+MAN-101			System / API / SQL
+MAN-102			System / API / SQL
+MAN-103			System / API / SQL
+MAN-104			System / API / SQL
+MAN-105			System / API / SQL
+MAN-106			System / API / SQL
+MAN-107			System / API / SQL
+MAN-108			System / API / SQL
+MAN-109			System / API / SQL
+MAN-110			System / API / SQL
+MAN-111			System / API / SQL
+MAN-112			System / API / SQL
+MAN-113			System / API / SQL
+MAN-114			System / API / SQL
+MAN-115			System / API / SQL
+MAN-116			System / API / SQL
+MAN-117			System / API / SQL
+MAN-118			System / API / SQL
+MAN-119			System / API / SQL
+MAN-120			System / API / SQL
+MAN-121			System / API / SQL
+MAN-122			System / API / SQL
+MAN-123			System / API / SQL
+MAN-124			System / API / SQL
+MAN-125			System / API / SQL
+MAN-126			System / API / SQL
+MAN-127			System / API / SQL
+MAN-128			System / API / SQL
+MAN-129			System / API / SQL
+MAN-130			System / API / SQL
+MAN-131			System / API / SQL
+MAN-132			System / API / SQL
+MAN-133			System / API / SQL
+MAN-134			System / API / SQL
+MAN-135			System / API / SQL
+MAN-136			System / API / SQL
+MAN-137			System / API / SQL
+MAN-138			System / API / SQL
+MAN-139			System / API / SQL
+MAN-140			System / API / SQL
+MAN-141			System / API / SQL
+MAN-142			System / API / SQL
+MAN-143			System / API / SQL
+MAN-144			System / API / SQL
+MAN-145			System / API / SQL
+MAN-146			System / API / SQL
+MAN-147			System / API / SQL
+MAN-148			System / API / SQL
+MAN-149			System / API / SQL
+MAN-150			System / API / SQL
+MAN-151			System / API / SQL
+MAN-152			System / API / SQL
+MAN-153			System / API / SQL
+MAN-154			System / API / SQL
+MAN-155			System / API / SQL
+MAN-156			System / API / SQL
+MAN-157			System / API / SQL
+MAN-158			System / API / SQL
+MAN-159			System / API / SQL
+MAN-160			System / API / SQL
+MAN-161			System / API / SQL
+MAN-162			System / API / SQL
+MAN-163			System / API / SQL
+MAN-164			System / API / SQL
+MAN-165			System / API / SQL
+MAN-166			System / API / SQL
+MAN-167			System / API / SQL
+MAN-168			System / API / SQL
+MAN-169			System / API / SQL
+MAN-170			System / API / SQL
+MAN-171			System / API / SQL
+MAN-172			System / API / SQL
+MAN-173			System / API / SQL
+MAN-174			System / API / SQL
+MAN-175			System / API / SQL
+MAN-176			System / API / SQL
+MAN-177			System / API / SQL
+MAN-178			System / API / SQL
+MAN-179			System / API / SQL
+MAN-180			System / API / SQL
+MAN-181			System / API / SQL
+MAN-182			System / API / SQL
+MAN-183			System / API / SQL
+MAN-184			System / API / SQL
+MAN-185			System / API / SQL
+MAN-186			System / API / SQL
+MAN-187			System / API / SQL
+MAN-188			System / API / SQL
+MAN-189			System / API / SQL
+MAN-190			System / API / SQL
+MAN-191			System / API / SQL
+MAN-192			System / API / SQL
+MAN-193			System / API / SQL
+MAN-194			System / API / SQL
+MAN-195			System / API / SQL
+MAN-196			System / API / SQL
+MAN-197			System / API / SQL
+MAN-198			System / API / SQL
+MAN-199			System / API / SQL
+MAN-200			System / API / SQL
+MAN-201			System / API / SQL
+MAN-202			System / API / SQL
+MAN-203			System / API / SQL
+MAN-204			System / API / SQL
+MAN-205			System / API / SQL
+MAN-206			System / API / SQL
+MAN-207			System / API / SQL
+MAN-208			System / API / SQL
+MAN-209			System / API / SQL
+MAN-210			System / API / SQL
+MAN-211			System / API / SQL
+MAN-212			System / API / SQL
+MAN-213			System / API / SQL
+MAN-214			System / API / SQL
+MAN-215			System / API / SQL
+MAN-216			System / API / SQL
+MAN-217			System / API / SQL
+MAN-218			System / API / SQL
+MAN-219			System / API / SQL
+MAN-220			System / API / SQL
+MAN-221			System / API / SQL
+MAN-222			System / API / SQL

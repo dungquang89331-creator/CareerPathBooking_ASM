@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CareerPathBooking Smoke" verbose="1">
+  <test name="Smoke">
+    <groups><run><include name="smoke"/></run></groups>
+    <classes>
+      <class name="poly.edu.careerpath.ui.tests.SmokeTest"/>
+      <class name="poly.edu.careerpath.ui.tests.LoginUITest"/>
+    </classes>
+  </test>
+</suite>

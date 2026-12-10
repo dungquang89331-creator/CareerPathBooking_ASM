@@ -1,0 +1,234 @@
+/* CareerPath — Galaxy Liquid Glass. Load AFTER existing theme styles.
+   Visual layer only. All existing themes, routes and form bindings stay intact.
+   Alpha controls the background, not the opacity of the content. */
+:root {
+--gg-photo: url('../images/Ảnh ChatGPT 09_17_12 5 thg 12, 2026.png'); /* install the 4K local asset using tools/Install-QuyNhonBackground.ps1 */
+  --gg-wash: rgba(235,246,255,.08);
+  --gg-tint: 240,249,255;
+  --gg-alpha: .24;
+  --gg-reading-alpha: .56;
+  --gg-dense-alpha: .90;
+  --gg-blur: 6px;
+  --gg-saturation: 135%;
+  --gg-edge: rgba(255,255,255,.76);
+  --gg-ink: #142c4a;
+  --gg-muted: #354b65;
+  --gg-link: #0756a8;
+  --gg-dark: rgba(10,32,59,.68);
+  --gg-input: rgba(255,255,255,.80);
+  --gg-shadow: 0 12px 35px rgba(8,31,56,.16), inset 0 1px 1px rgba(255,255,255,.76);
+  --gg-btn: linear-gradient(120deg,#0756b5,#0874b6);
+}
+:root[data-theme="elegant"] {
+  --gg-wash: rgba(220,202,255,.13);
+  --gg-tint: 252,239,255;
+  --gg-alpha: .27;
+  --gg-reading-alpha: .58;
+  --gg-dense-alpha: .91;
+  --gg-ink: #282044;
+  --gg-muted: #4f4269;
+  --gg-link: #5942a4;
+  --gg-dark: rgba(44,28,72,.72);
+  --gg-edge: rgba(255,240,255,.85);
+  --gg-shadow: 0 12px 35px rgba(79,40,125,.18), inset 0 1px 1px #fff9;
+  --gg-btn: linear-gradient(120deg,#5740b2,#8f448b);
+}
+:root[data-theme="premium"] {
+  --gg-wash: rgba(6,24,47,.25);
+  --gg-tint: 8,30,55;
+  --gg-alpha: .35;
+  --gg-reading-alpha: .64;
+  --gg-dense-alpha: .93;
+  --gg-ink: #f1f8ff;
+  --gg-muted: #d0e4f6;
+  --gg-link: #97fff0;
+  --gg-dark: rgba(4,22,43,.75);
+  --gg-edge: rgba(151,228,255,.48);
+  --gg-input: rgba(14,40,68,.92);
+  --gg-shadow: 0 12px 35px rgba(4,14,31,.36), inset 0 1px 1px #b9f5ff75;
+  --gg-btn: linear-gradient(120deg,#78f5df,#7dcaff);
+}
+/* Fixed background layer, not an opaque wrapper. CSS-relative asset supports context paths. */
+html:root:is([data-theme], :not([data-theme])) body {
+  min-height: 100vh;
+  background-image: linear-gradient(var(--gg-wash),var(--gg-wash)), var(--gg-photo);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: var(--cp-bg);
+  color: var(--gg-ink);
+}
+html:root:is([data-theme], :not([data-theme])) .admin-shell {background:transparent}
+/* Preserve sticky navigation, scroll containers and existing stacking order. */
+html:root:is([data-theme], :not([data-theme])) :is(.site-nav,.site-footer,.admin-sidebar,.dark-panel,.cta-panel,.auth-promo) {
+  background: var(--gg-dark);
+  border: 1px solid var(--gg-edge);
+  box-shadow: var(--gg-shadow);
+  color:#fff;
+  -webkit-backdrop-filter: blur(var(--gg-blur)) saturate(var(--gg-saturation));
+  backdrop-filter: blur(var(--gg-blur)) saturate(var(--gg-saturation));
+}
+.site-nav {border-top:0;border-inline:0}
+html:root:is([data-theme], :not([data-theme])) .site-nav.gg-scrolled {background:rgba(8,26,48,.88)}
+.site-nav .nav-items>a,.site-nav .nav-actions>a,.site-nav .account-menu>a,.site-nav .link-btn {color:#f5faff}
+.site-nav .nav-actions .muted {color:#d8e9ff}
+.site-nav .brand-highlight,.site-nav .nav-user {color:#c5efff!important}
+html:root:is([data-theme], :not([data-theme])) .site-nav .btn-outline {background:rgba(10,29,55,.58);color:white;border-color:#ffffff85}
+.site-footer p,.site-footer a:not(.brand),.footer-bottom,.dark-panel .section-head p,.cta-panel p,.auth-promo p {color:#e3efff}
+.footer-bottom {border-color:#ffffff42}
+.admin-sidebar .side-label {color:#d6e7ff}
+.admin-sidebar>a:not(.brand) {color:#f0f7ff}
+.admin-sidebar>a:hover {background:#ffffff24}
+/* General reading surfaces; dense forms/tables deliberately more opaque. */
+html:root:is([data-theme], :not([data-theme])) :is(.package-card,.stats-strip,.info-card,.quick-links a,.metric-card,.cart-card,.detail-info,.empty-state,.faq-list details,.profile-links,.filter-panel,.order-summary,.form-card,.admin-card,.card-table,.detail-block) {
+  background:rgba(var(--gg-tint),var(--gg-reading-alpha));
+  border:1px solid var(--gg-edge);
+  box-shadow:var(--gg-shadow);
+  color:var(--gg-ink);
+  -webkit-backdrop-filter:blur(var(--gg-blur)) saturate(var(--gg-saturation));
+  backdrop-filter:blur(var(--gg-blur)) saturate(var(--gg-saturation));
+}
+html:root:is([data-theme], :not([data-theme])) :is(.form-card,.admin-card,.card-table,.order-summary,.filter-panel,.cart-card,.detail-block) {background:rgba(var(--gg-tint),var(--gg-dense-alpha))}
+html:root:is([data-theme], :not([data-theme])) :is(.detail-info,.page-head,.admin-top,.main-view>.section:not(.dark-panel)>.section-head,.breadcrumbs,.toolbar-filter) {
+  border-radius:18px;padding:clamp(12px,2vw,24px);
+  background:rgba(var(--gg-tint),var(--gg-reading-alpha));
+  border:1px solid var(--gg-edge);box-shadow:var(--gg-shadow);
+  -webkit-backdrop-filter:blur(var(--gg-blur));backdrop-filter:blur(var(--gg-blur));
+  color:var(--gg-ink);
+}
+/* Keep the photo visible in the central hero gap; preserve original illustration and copy. */
+html:root:is([data-theme], :not([data-theme])) .hero {
+  background:transparent;box-shadow:none;border:0;
+  padding:20px 0;min-height: min(570px,72vh);
+  grid-template-columns:minmax(0, .95fr) minmax(0,.67fr);
+  justify-content:space-between;gap:clamp(24px,22vw,320px);
+  overflow:visible;
+}
+html:root:is([data-theme], :not([data-theme])) .hero::after {content:none}
+html:root:is([data-theme], :not([data-theme])) .hero-copy,html:root:is([data-theme], :not([data-theme])) .hero-art {
+  border:1px solid var(--gg-edge);border-radius:24px;box-shadow:var(--gg-shadow);
+  background:rgba(var(--gg-tint),var(--gg-alpha));
+  -webkit-backdrop-filter:blur(var(--gg-blur)) saturate(var(--gg-saturation));
+  backdrop-filter:blur(var(--gg-blur)) saturate(var(--gg-saturation));
+  padding:clamp(19px,2.5vw,35px);color:var(--gg-ink);
+}
+/* Hero is deliberately clearer than dense data-entry panels. */
+html:root:is([data-theme], :not([data-theme])) .hero-copy {background:rgba(var(--gg-tint),.46)}
+html:root:is([data-theme], :not([data-theme])) .hero h1 {color:var(--gg-ink);background:none;font-size:clamp(30px,3.15vw,52px);letter-spacing:-.055em}
+html:root:is([data-theme], :not([data-theme])) .hero :is(.hero-lead,.hero-trust p) {color:var(--gg-muted)}
+html:root:is([data-theme], :not([data-theme])) .hero .btn-ghost {color:var(--gg-link)}
+.hero .orange-tag {color:var(--gg-link);background:rgba(var(--gg-tint),.82);border-color:var(--gg-edge)}
+.hero-art img {filter:drop-shadow(0 12px 20px #061a4430)}
+.hero-float {color:white;background:#0c3459c7;backdrop-filter:none}
+.hero-float.one {left:8px}
+.hero-float.two {right:8px}
+/* Nested glass avoids extra GPU filters. */
+html:root:is([data-theme], :not([data-theme])) :is(.dark-panel,.auth-promo) .expert-card,html:root:is([data-theme], :not([data-theme])) .auth-art {background:#0c294e73;border-color:#ffffff66;box-shadow:inset 0 1px 1px #ffffff55}
+html:root:is([data-theme], :not([data-theme])) .expert-card {background:var(--gg-dark);border-color:var(--gg-edge);box-shadow:var(--gg-shadow)}
+html:root:is([data-theme], :not([data-theme])) .expert-card p {color:#e3efff}
+html:root:is([data-theme], :not([data-theme])) .dark-panel .eyebrow,html:root:is([data-theme], :not([data-theme])) .cta-panel .eyebrow,html:root:is([data-theme], :not([data-theme])) .auth-promo .eyebrow {color:#d1f5ff}
+/* Readable labels, numbers, table data, links and hints across all three themes. */
+html:root:is([data-theme], :not([data-theme])) :is(p,.muted,.hint,label,label small,.stats-strip span,.metric-card small,.detail-facts span) {color:var(--gg-muted)}
+html:root:is([data-theme], :not([data-theme])) :is(.page-head h1,.section-head h2,.metric-card strong,td,td strong,th,label) {color:var(--gg-ink)}
+html:root:is([data-theme], :not([data-theme])) :is(.eyebrow,.price,.text-link,.quick-links a strong,.stats-strip strong,.detail-price strong,.summary-line.total strong,.auth-alt a,.btn-ghost,.cp-chat-card-link,.cp-chat-more) {color:var(--gg-link)}
+html:root:is([data-theme], :not([data-theme])) :is(.site-footer,.dark-panel,.cta-panel,.auth-promo,.expert-card) p {color:#e1efff}
+html:root:is([data-theme], :not([data-theme])) .dark-panel .section-head h2 {color:white}
+html:root:is([data-theme], :not([data-theme])) .dark-panel .section-head .text-link {color:#d1f5ff}
+html:root:is([data-theme], :not([data-theme])) .info-card strong {color:var(--gg-link)}
+html:root:is([data-theme], :not([data-theme])) .site-footer a:hover,html:root:is([data-theme], :not([data-theme])) .site-nav .nav-items>a:hover {color:#a4ecff}
+html:root:is([data-theme], :not([data-theme])) :is(td,th) {border-bottom-color:rgba(115,151,181,.33)}
+html:root:is([data-theme], :not([data-theme])) .site-footer .eyebrow {color:#e1efff}
+html:root:is([data-theme], :not([data-theme])) :is(thead,.detail-facts div,.pagination a,.password-toggle,.profile-links a.selected,.profile-links a:hover,.quick-admin a:hover) {background:rgba(var(--gg-tint),.94);color:var(--gg-ink);border-color:var(--gg-edge)}
+html:root:is([data-theme], :not([data-theme])) :is(.pagination a.active,.pagination a:hover) {background:var(--gg-btn);color:white}
+:root[data-theme="premium"] .pagination a.active,:root[data-theme="premium"] .pagination a:hover {color:#06263a}
+html:root:is([data-theme], :not([data-theme])) .chart-wrap {background:#f7faff} /* original canvas uses fixed dark labels */
+html:root:is([data-theme], :not([data-theme])) .notice {background:#e9f3ff;color:#244c76}
+html:root:is([data-theme], :not([data-theme])) :is(.good,.mini-badge) {color:#11734f}
+html:root:is([data-theme], :not([data-theme])) .expert-card .mini-badge {color:#a2ffda}
+:root[data-theme="premium"] .good {color:#a2ffda}
+html:root:is([data-theme], :not([data-theme])) .field-error,html:root:is([data-theme], :not([data-theme])) .danger {color:#a51d37!important}
+:root[data-theme="premium"] :is(.field-error,.danger) {color:#ffb2bf!important}
+/* Form fields: no changes to their types, names, validation or event hooks. */
+html:root:is([data-theme], :not([data-theme])) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea) {
+  background:var(--gg-input);color:var(--gg-ink);border-color:rgba(100,142,180,.64);
+}
+html:root:is([data-theme], :not([data-theme])) :is(input,textarea)::placeholder {color:var(--gg-muted);opacity:1}
+html:root:is([data-theme], :not([data-theme])) :is(input,select,textarea):focus {border-color:var(--cp-accent);box-shadow:0 0 0 3px var(--cp-glow)}
+html:root:is([data-theme], :not([data-theme])) :is(input,select,textarea):is([readonly],:disabled) {background:rgba(var(--gg-tint),.95);color:var(--gg-muted);cursor:not-allowed}
+html:root:is([data-theme], :not([data-theme])) :is(input,select,textarea):focus-visible {outline:2px solid var(--cp-accent);outline-offset:2px}
+html:root:is([data-theme], :not([data-theme])) .btn-primary {background:var(--gg-btn);border-color:#ffffff7a;color:#fff;box-shadow:0 8px 24px var(--cp-glow),inset 0 1px 1px #ffffff80}
+html:root[data-theme="premium"] .btn-primary {color:#06263a}
+html:root:is([data-theme], :not([data-theme])) .btn-primary:hover {box-shadow:0 12px 28px var(--cp-glow),inset 0 1px 1px #ffffffb0}
+html:root:is([data-theme], :not([data-theme])) .btn-outline {background:rgba(var(--gg-tint),.88);border-color:var(--gg-edge);color:var(--gg-ink)}
+html:root:is([data-theme], :not([data-theme])) .btn-danger {background:#fff0f0;color:#a51d37;border-color:#e9a6b0}
+html:root:is([data-theme], :not([data-theme])) .btn:disabled {transform:none;box-shadow:none;cursor:not-allowed}
+/* Chat panel only: keep original orb, network API and controls. */
+html:root:is([data-theme], :not([data-theme])) .cp-chat-panel {background:rgba(var(--gg-tint),.85);color:var(--gg-ink);border-color:var(--gg-edge);box-shadow:0 20px 65px #04162b60,inset 0 1px 1px #fff9;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:root:is([data-theme], :not([data-theme])) .cp-chat-head {background:#0a315bd9}
+html:root:is([data-theme], :not([data-theme])) :is(.cp-chat-bot,.cp-chat-quick button,.cp-chat-suggestion) {background:rgba(var(--gg-tint),.94);color:var(--gg-ink);border-color:var(--gg-edge)}
+html:root:is([data-theme], :not([data-theme])) .cp-chat-user {background:#0758a9;color:white}
+html:root:is([data-theme], :not([data-theme])) :is(.cp-chat-note,.cp-chat-suggestion span) {color:var(--gg-muted)}
+/* Pointer reflection uses background image only; no pseudo-elements blocking inputs.
+   Existing package card glow and primary ripple stay in interaction-effects.js. */
+.gg-reflect {background-image:radial-gradient(ellipse 210px 145px at var(--gg-x,50%) var(--gg-y,0%),rgba(255,255,255,var(--gg-light,0)),transparent 75%)!important}
+.gg-reflect.gg-lit {--gg-light:.17}
+html:root:is([data-theme], :not([data-theme])) .hero-art.gg-reflect.gg-lit {--gg-light:.24}
+/* Keep movement subtle and only on capable fine-pointer devices. */
+@media (hover:hover) and (pointer:fine) {
+  .gg-reflect {transition:box-shadow .25s,border-color .25s}
+  .gg-reflect.gg-lit {border-color:#fff;box-shadow:var(--gg-shadow),0 0 18px var(--cp-glow)}
+}
+@media(max-width:1150px) {
+  html:root:is([data-theme], :not([data-theme])) .hero {gap:clamp(22px,16vw,200px);min-height:460px}
+  .nav-flex {gap:13px}
+  .nav-actions {min-width:0;flex-wrap:wrap}
+}
+@media(min-width:901px) and (max-width:1150px) {
+  .nav-flex {flex-wrap:wrap;padding-block:10px}
+  .nav-actions {flex:1 1 100%;justify-content:flex-end}
+}
+@media(max-width:900px) {
+  html:root:is([data-theme], :not([data-theme])) {--gg-blur:4px}
+  html:root:is([data-theme], :not([data-theme])) .hero {grid-template-columns:1fr 1fr;gap:24px;min-height:0}
+  html:root:is([data-theme], :not([data-theme])) .site-nav .nav-items {background:transparent}
+  .admin-sidebar {max-width:100%}
+}
+@media(max-width:650px) {
+  html:root:is([data-theme], :not([data-theme])) body {background-position:center top}
+  html:root:is([data-theme], :not([data-theme])) .hero {grid-template-columns:minmax(0,1fr);gap:16px;padding-top:clamp(100px,30vw,180px);padding-bottom:8px}
+  html:root:is([data-theme], :not([data-theme])) .hero-art {max-width:440px;justify-self:center;padding:18px}
+  html:root:is([data-theme], :not([data-theme])) .hero-copy {padding:22px}
+  html:root:is([data-theme], :not([data-theme])) .hero h1 {font-size:34px}
+  .nav-flex {gap:9px;min-width:0}
+  .nav-actions {width:100%;justify-content:flex-start;gap:8px}
+  .account-menu {min-width:0}
+  .admin-top {align-items:stretch}
+  .section-head {flex-wrap:wrap}
+  .hero-trust {flex-wrap:wrap}
+  .metric-grid,.stats-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .auth-form,.auth-promo,.form-card,.admin-card {min-width:0}
+  .admin-sidebar .theme-switcher {max-width:100%}
+  .toolbar-filter :is(input,select) {max-width:100%;min-width:0}
+  .cp-chat {max-width:calc(100vw - 26px)}
+  .cp-chat-panel {max-height:calc(100dvh - 110px)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :root {--gg-alpha:.78;--gg-reading-alpha:.94;--gg-dense-alpha:.98;--gg-dark:rgba(9,27,52,.94)}
+  :root[data-theme="elegant"] {--gg-alpha:.78;--gg-reading-alpha:.94;--gg-dense-alpha:.98;--gg-dark:rgba(44,28,72,.94)}
+  :root[data-theme="premium"] {--gg-alpha:.80;--gg-reading-alpha:.94;--gg-dense-alpha:.98;--gg-dark:rgba(4,22,43,.94)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .gg-reflect {--gg-light:0!important;transition:none!important}
+  .gg-reflect.gg-lit {box-shadow:var(--gg-shadow)}
+  .reveal {opacity:1;transform:none}
+}
+
+/* Keep native controls above decorative layers. */
+html:root:is([data-theme], :not([data-theme])) .form-card :is(input,button,select,textarea){pointer-events:auto}
+html:root:is([data-theme], :not([data-theme])) .cp-loader{pointer-events:none}
+html:root:is([data-theme], :not([data-theme])) .cp-loader[hidden]{display:none!important}
+html:root:is([data-theme], :not([data-theme])) .field-error{color:#a51d37}
+html:root[data-theme="premium"] .field-error{color:#ffb2bf}
+
+html:root[data-theme="premium"] .hero-copy {background:rgba(var(--gg-tint),.60)}

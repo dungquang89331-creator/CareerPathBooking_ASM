@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(#{repair.schedule.title})}"></head><body>
+<div th:replace="~{fragments/layout :: nav}"></div><div th:replace="~{fragments/layout :: alerts}"></div>
+<main class="container main-view"><section class="page-head small"><span class="eyebrow">CONSULTANT WORKSPACE</span><h1 th:text="#{repair.schedule.title}"></h1><p th:text="#{repair.schedule.desc}"></p><a class="btn btn-primary" th:if="${currentRole=='CONSULTANT'}" th:href="@{/consultation/list}" th:text="#{repair.schedule.free}"></a></section>
+<a class="btn btn-outline" th:if="${currentRole=='CONSULTANT'}" th:href="@{/consultant/students}" th:text="#{repair.student.title}"></a><div class="consultant-metrics">
+<div class="detail-block"><span th:text="#{repair.schedule.total}"></span><strong th:text="${totalSessions}">0</strong></div>
+<div class="detail-block"><span th:text="#{repair.schedule.today}"></span><strong th:text="${todaySessions}">0</strong></div>
+<div class="detail-block"><span th:text="#{repair.schedule.upcoming}"></span><strong th:text="${upcomingSessions}">0</strong></div>
+<div class="detail-block"><span th:text="#{repair.schedule.done}"></span><strong th:text="${doneSessions}">0</strong></div>
+<div class="detail-block"><span th:text="#{repair.schedule.cancelled}"></span><strong th:text="${cancelledSessions}">0</strong></div>
+<div class="detail-block"><span th:text="#{repair.schedule.customers}"></span><strong th:text="${customerCount}">0</strong></div>
+
+<div class="detail-block"><span th:text="#{repair.week}"></span><strong th:text="${weekSessions}">0</strong></div><div class="detail-block"><span th:text="#{repair.month}"></span><strong th:text="${monthSessions}">0</strong></div><div class="detail-block"><span th:text="#{repair.rate}"></span><strong th:text="${completionRate}">0</strong></div><div class="detail-block"><span th:text="#{repair.status.NEW}"></span><strong th:text="${newSessions}">0</strong></div><div class="detail-block"><span th:text="#{repair.status.CONFIRMED}"></span><strong th:text="${confirmedSessions}">0</strong></div></div><form class="form-card consultant-filter" method="get" th:action="@{/consultant/schedule}">
+<label><span th:text="#{repair.schedule.date}"></span><input type="date" name="date" th:value="${date}"></label>
+<label><span th:text="#{repair.schedule.status}"></span><select name="status"><option value="" th:text="#{repair.schedule.all}"></option><option th:each="s:${statuses}" th:value="${s}" th:selected="${s==status}" th:text="#{${'repair.status.'+s}}"></option></select></label>
+<button type="submit" class="btn btn-primary" th:text="#{repair.schedule.filter}"></button><a class="btn btn-outline" th:href="@{/consultant/schedule}" th:text="#{repair.schedule.reset}"></a></form>
+<div class="table-scroll card-table"><table><thead><tr><th th:text="#{repair.schedule.booking}"></th><th th:text="#{repair.schedule.customers}"></th><th th:text="#{repair.schedule.package}"></th><th th:text="#{repair.schedule.date}"></th><th th:text="#{repair.schedule.time}"></th><th th:text="#{repair.schedule.status}"></th><th th:text="#{repair.schedule.detail}"></th></tr></thead><tbody>
+<tr th:each="d:${rows}"><td th:text="${d.booking.id}"></td><td th:text="${d.booking.account.fullname}"></td><td th:text="${d.consultationPackage.name}"></td><td th:text="${d.preferredDate}"></td><td th:text="${d.preferredTime}"></td><td><span class="status" th:classappend="${d.booking.status}" th:text="#{${'repair.status.'+d.booking.status}}"></span></td><td><a class="text-link" th:href="@{/booking/detail/{id}(id=${d.booking.id})}" th:text="#{repair.schedule.view}"></a></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="7" th:text="#{repair.schedule.empty}"></td></tr></tbody></table></div></main><div th:replace="~{fragments/layout :: footer}"></div></body></html>

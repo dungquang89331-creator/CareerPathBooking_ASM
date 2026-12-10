@@ -1,0 +1,15 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion><groupId>poly.edu</groupId><artifactId>careerpath-ui-tests</artifactId><version>1.0.0</version>
+  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding><ui.headless>false</ui.headless><ui.baseUrl>http://127.0.0.1:8081</ui.baseUrl><ui.allowWrites>true</ui.allowWrites><ui.suite>testng.xml</ui.suite></properties>
+  <dependencies>
+    <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>4.39.0</version><scope>test</scope></dependency>
+    <dependency><groupId>org.testng</groupId><artifactId>testng</artifactId><version>7.10.2</version><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration>
+      <failIfNoTests>true</failIfNoTests><suiteXmlFiles><suiteXmlFile>${ui.suite}</suiteXmlFile></suiteXmlFiles><reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory><properties><property><name>usedefaultlisteners</name><value>true</value></property></properties><systemPropertyVariables><ui.baseUrl>${ui.baseUrl}</ui.baseUrl><ui.headless>${ui.headless}</ui.headless><ui.allowWrites>${ui.allowWrites}</ui.allowWrites></systemPropertyVariables>
+    </configuration></plugin>
+  </plugins></build>
+  <profiles><profile><id>smoke-group</id><activation><property><name>groups</name><value>smoke</value></property></activation><properties><ui.suite>testng-smoke.xml</ui.suite></properties></profile></profiles>
+</project>

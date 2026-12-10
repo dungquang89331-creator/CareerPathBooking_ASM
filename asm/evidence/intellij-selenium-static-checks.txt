@@ -1,0 +1,8 @@
+Java syntax parser: 138 files, 0 syntax errors
+XML files parsed: 11. Workflow YAML parsed.
+UI IDs: 20 unique. Smoke group: UI-001, UI-002, UI-003, UI-011, UI-015.
+20/20 spreadsheet traceability references match.
+7 Thymeleaf templates checked for locators.
+Production changes: ['resources/application-local-demo.properties', 'java/poly/edu/careerpath/controller/HomeController.java']
+Standalone Java rule checks: 68 pass, 0 fail.
+Selenium end-to-end execution: not run; pending live SQL Server and Maven dependencies.

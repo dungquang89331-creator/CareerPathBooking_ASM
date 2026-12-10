@@ -1,0 +1,186 @@
+/* Shared spacing and controls. Keep the palette supplied by each Galaxy theme. */
+:root {
+  --ui-border: color-mix(in srgb, var(--gg-link) 38%, white);
+  --ui-tint: color-mix(in srgb, var(--gg-link) 7%, white);
+  --ui-rule: color-mix(in srgb, var(--gg-link) 20%, white);
+  --ui-lift: inset 0 1px 0 #ffffff9c, 0 2px 0 #14314a19, 0 4px 9px #0c274511;
+}
+html {scroll-padding-block: 98px 128px}
+.flow-icon {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.main-view :is(h1,h2,h3,h4,p,label,.notice,.field-error,.price,.text-link,.btn,.link-btn),
+.site-footer, .alert-wrap {word-break:normal;overflow-wrap:anywhere;hyphens:none}
+.main-view :is(.section-head,.results-toolbar,.detail-price,.admin-top,.hero-cta,.quick-links a) {flex-wrap:wrap}
+.main-view :is(.form-row,.form-card,.filter-prices,.package-grid,.profile-layout,.detail-grid,.footer-grid) > *,
+.main-view :is(.catalog-results,.cart-card,.section-head>div,.admin-top>div,.quick-links a>span) {min-width:0}
+.main-view > .page-head {width:100%;max-width:none;margin:0 0 20px}
+.main-view > .page-head p:last-child {margin-bottom:0;text-wrap:pretty}
+.main-view .package-media .pill {max-width:calc(100% - 28px);overflow-wrap:anywhere}
+.main-view .package-body h3 {text-wrap:pretty}
+.main-view .card-table.table-scroll {overflow-x:auto}
+.main-view .table-product {min-width:12rem}
+.main-view .table-product img {flex:none}
+.main-view .table-product strong {overflow-wrap:anywhere}
+.main-view .actions {gap:8px}
+.main-view .actions form {margin:0}
+.main-view .detail-info form > .btn + .btn {margin-top:12px}
+.main-view .form-card label small {font-size:.8125rem;line-height:1.5}
+.main-view :is(select,input:not([type=hidden],[type=checkbox],[type=radio],[type=range]),textarea) {
+  box-sizing:border-box;max-width:100%;min-height:46px;line-height:1.45;
+  box-shadow:inset 0 1px 2px #1934540a,0 2px 3px #1934540b;
+}
+.main-view select:not(:disabled), .main-view input[type=date]:not(:disabled) {cursor:pointer}
+.main-view input[type=file]::file-selector-button {
+  cursor:pointer;color:var(--gg-link);background:var(--ui-tint);border:1px solid var(--ui-border);
+  border-radius:7px;padding:6px 10px;margin-right:10px;font:inherit;font-weight:600;
+}
+.main-view :is(.btn,.text-link,.link-btn), .profile-links a, .pagination a {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  max-width:100%;padding:10px 16px;border-radius:11px;line-height:1.45;font-size:.9375rem;
+  text-decoration:none;text-align:center;white-space:normal;text-wrap:pretty;
+  box-shadow:var(--ui-lift);transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s;
+}
+.main-view :is(.btn-small,.text-link,.link-btn), .pagination a {padding:8px 13px;font-size:.875rem}
+.main-view .profile-links a {justify-content:flex-start;text-align:left}
+html:root[data-theme] .main-view :is(.btn-outline,.btn-ghost,.text-link,.link-btn,.profile-links a:not(.selected)) {
+  color:var(--gg-link);background:linear-gradient(#fff,var(--ui-tint));border:1px solid var(--ui-border);
+}
+html:root[data-theme] .main-view :is(.btn-danger,.link-btn.danger) {
+  color:#a0233b;background:linear-gradient(#fff,#fff4f5);border:1px solid #d998a4;
+}
+html:root[data-theme] .main-view .btn-primary {
+  border-color:color-mix(in srgb, var(--gg-link) 78%, #14243c);
+  box-shadow:inset 0 1px 0 #ffffff50,0 2px 0 #112f5336,0 5px 13px var(--cp-glow);
+}
+html:root[data-theme] .main-view :is(.btn:disabled,.btn.disabled) {opacity:.58;box-shadow:none;transform:none}
+.main-view .pagination a {min-width:42px}
+.main-view :is(a,button,summary,select,input,textarea):focus-visible,
+#siteNav :is(a,button,summary):focus-visible {
+  outline:3px solid var(--gg-link);outline-offset:3px;box-shadow:0 0 0 3px white;
+}
+@media (hover:hover) {
+  html:root[data-theme] .main-view :is(.btn,.link-btn,.text-link,.profile-links a,.pagination a):not(:disabled,.disabled):hover {
+    transform:translateY(-1px);border-color:currentColor;
+    box-shadow:inset 0 1px 0 #ffffff52,0 2px 0 #19335424,0 6px 15px var(--cp-glow);
+  }
+  html:root[data-theme] .main-view :is(.btn-danger,.link-btn.danger):hover {background:#ffe8ec}
+  html:root[data-theme] .main-view :is(select,input,textarea):not(:disabled):hover {border-color:var(--gg-link)}
+}
+html:root[data-theme] .main-view :is(.btn,.text-link,.link-btn,.pagination a):not(:disabled):active {
+  transform:translateY(1px);box-shadow:inset 0 2px 4px #17274229;
+}
+
+/* Equal hit areas in the public header. Keep the active cart count inside its button. */
+#siteNav .nav-items {gap:6px}
+#siteNav .nav-items>a, #siteNav .nav-actions>.lang-switch, #siteNav .cart-link,
+#siteNav .cp-profile summary, #siteNav .nav-actions>.btn {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  padding:8px 11px;border-radius:11px;border:1px solid color-mix(in srgb,currentColor 26%,transparent);
+  background-color:#ffffff0e;box-shadow:inset 0 1px 0 #ffffff21,0 2px 4px #09152622;
+  line-height:1.35;text-decoration:none;
+}
+#siteNav .nav-actions>.lang-switch {min-width:38px;font-size:13px!important;padding:7px}
+#siteNav .nav-actions>.muted {display:none}
+#siteNav .cart-link {margin:0;padding-inline:10px}
+#siteNav .cart-link span {
+  position:static;display:inline-grid;place-items:center;background:var(--gg-link);color:#fff;
+  font-size:12px;font-weight:700;min-width:21px;min-height:21px;border:1px solid #ffffff80;
+}
+#siteNav .cp-profile summary {width:100%}
+#siteNav .cp-panel :is(a,button) {border:1px solid var(--ui-rule);min-height:42px;background:#fff}
+#siteNav .cp-panel form {border:0}
+#siteNav .cp-panel button {border-color:#e6acb6}
+#siteNav .theme-switcher--header {--theme-h:39px;gap:6px}
+#siteNav .prismatic-btn-wrap::before {border-radius:inherit;animation:none}
+#siteNav .prismatic-glow {inset:0;animation:none;opacity:.2}
+#siteNav .theme-choice[aria-pressed=true]::after {top:0;right:0;width:12px;height:12px;font-size:9px}
+#siteNav :is(.nav-items>a,.nav-actions>a,.cp-profile summary):is(:hover,[aria-current=page]),
+#siteNav .cp-profile[open] summary {border-color:currentColor;background-color:#ffffff1f}
+#siteNav .nav-actions>.btn-outline {color:inherit}
+html:root[data-theme=premium] #siteNav :is(.nav-items>a,.nav-actions>a,.cp-profile summary):hover {background-color:#fff7db}
+@media (max-width:1239px) {
+  #siteNav .nav-items {display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+  #siteNav .cp-profile summary {justify-content:space-between}
+}
+@media (max-width:650px) {
+  .main-view :is(.section-head,.admin-top) {gap:12px}
+  .main-view .section-head .text-link {align-self:flex-start}
+  .main-view .detail-price {gap:8px}
+  .main-view .detail-price strong {font-size:1.35rem}
+  .main-view .form-card {padding:18px}
+  .main-view .form-card .form-row {grid-template-columns:minmax(0,1fr)}
+  .main-view .section>.btn {margin-block:5px}
+  .main-view .table-scroll {max-width:100%}
+  #siteNav .nav-items>a {white-space:normal;text-align:center}
+  #siteNav .nav-actions .theme-switcher--header {max-width:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:root[data-theme] .main-view :is(.btn,.text-link,.link-btn,.pagination a):is(:hover,:active) {transform:none!important}
+}
+
+/* Let long option labels wrap in the control and the open picker. The underlying
+   select still owns validation, focus, keyboard navigation and form submission. */
+@supports (appearance:base-select) {
+  .main-view select.wrap-select, .main-view select.wrap-select::picker(select) {appearance:base-select}
+  .main-view select.wrap-select {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:normal;
+    overflow-wrap:anywhere;text-align:start;text-overflow:clip;min-width:0;
+  }
+  .main-view select.wrap-select::picker-icon {flex:none;color:var(--gg-link)}
+  .main-view select.wrap-select::picker(select) {
+    width:anchor-size(width);min-width:0;max-width:calc(100vw - 24px);max-height:min(45dvh,22rem);overflow:auto;
+    background:#fff;color:var(--gg-ink);border:1px solid var(--ui-border);border-radius:12px;
+    padding:5px;box-shadow:0 10px 28px #10253e35;
+  }
+  .main-view select.wrap-select option {
+    white-space:normal;overflow-wrap:anywhere;padding:10px 12px;min-height:44px;
+    border-radius:7px;line-height:1.5;font:inherit;cursor:pointer;
+  }
+  .main-view select.wrap-select option:is(:checked,:hover,:focus-visible) {background:var(--ui-tint);color:var(--gg-link)}
+}
+/* Native single-line picker fallback. The visible label may grow to any height. */
+.select-display {position:relative;display:block;margin-top:7px;min-width:0}
+.select-display > .select-value {
+  display:block;min-height:46px;padding:11px 42px 11px 12px;font-size:1rem;font-weight:430;line-height:1.45;
+  overflow-wrap:anywhere;white-space:normal;border:1px solid var(--ui-border);border-radius:10px;
+  color:var(--gg-ink);background:#fff;box-shadow:var(--ui-lift);pointer-events:none;
+}
+.select-display::after {
+  content:"";position:absolute;right:18px;top:calc(50% - 6px);width:9px;height:9px;
+  border:solid var(--gg-link);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none;
+}
+.main-view .select-display > select.wrap-select {appearance:auto;position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.select-display:focus-within > .select-value {outline:3px solid var(--gg-link);outline-offset:2px}
+.select-display:hover > .select-value {border-color:var(--gg-link)}
+@media (max-width:650px) {
+  #siteNav .nav-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #siteNav .nav-items>a:last-child:nth-child(odd) {grid-column:1/-1}
+  #siteNav .nav-actions>.cart-link {flex:1 0 auto}
+  #siteNav.nav-open {background:rgba(12,35,61,.97)}
+  html:root[data-theme=elegant] #siteNav.nav-open {background:rgba(45,32,71,.97)}
+  html:root[data-theme=premium] #siteNav.nav-open {background:rgba(250,247,237,.98)}
+}
+.main-view .toolbar-filter > :is(label,.select-display) {min-width:0;max-width:100%}
+.main-view .toolbar-filter select.wrap-select {width:100%;max-width:100%;min-width:0}
+.main-view .toolbar-filter > .wrap-select, .main-view .toolbar-filter > .select-display {flex:1 1 13rem}
+.main-view .toolbar-filter .select-display > select {width:100%;margin:0}
+
+.admin-sidebar > a:not(.brand), .admin-sidebar form .link-btn {
+  border:1px solid color-mix(in srgb,currentColor 24%,transparent);
+  border-radius:10px;box-shadow:inset 0 1px 0 #ffffff16,0 2px 4px #10253c14;
+  min-height:42px;line-height:1.5;
+}
+.admin-sidebar form .link-btn {width:100%;padding:8px 14px;background:#fff2f4;color:#97243b;border-color:#da9ca8}
+.main-view .faq-list summary {min-height:42px;line-height:1.5;overflow-wrap:anywhere;padding-block:9px}
+.main-view .faq-list details {border-color:var(--ui-border)}
+
+/* Consultant schedule: session-level metrics and wrapping filters. */
+.consultant-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;margin-bottom:18px}
+.consultant-metrics .detail-block{margin:0;display:grid;gap:6px;padding:16px;min-width:0}
+.consultant-metrics strong{font-size:clamp(1.4rem,2.4vw,2rem)}
+.consultant-filter{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.consultant-filter label{flex:1 1 170px;min-width:0}
+@media(max-width:480px){.consultant-filter>.btn{flex:1 1 100%}}
+
+/* Scoped offer layout; no global theme override. */
+.cp-sale-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0;padding:clamp(16px,3vw,28px);border:2px solid #d97706;border-radius:16px;background:rgba(245,158,11,.10)}
+.cp-sale-banner.cp-sale-live{background:linear-gradient(120deg,#9f1239,#c2410c);color:#fff;border-color:#fb923c}.cp-sale-live p,.cp-sale-live strong,.cp-sale-live h1{color:#fff!important}.cp-sale-percent{font-size:clamp(1.5rem,3vw,2.6rem);font-weight:800;margin-inline:12px}.cp-sale-banner .btn{white-space:normal}.consultant-metrics{margin-top:16px}.detail-block textarea{display:block;width:100%;min-height:85px;max-width:100%}

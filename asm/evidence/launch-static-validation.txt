@@ -1,0 +1,7 @@
+Launch revision
+JDK 21 parser: 131 Java files, 0 syntax errors (not dependency compilation).
+XML: 2 Maven POMs, 2 TestNG suites and IntelliJ configuration parsed.
+YAML: GitHub Actions parsed.
+UI: UI-001 through UI-020 unique; 5 smoke tests.
+SQL: master + CareerPathBooking_ASM_TEST only; no DROP DATABASE.
+Maven package: not completed (dependency download failed); live website and browser acceptance remain unverified.

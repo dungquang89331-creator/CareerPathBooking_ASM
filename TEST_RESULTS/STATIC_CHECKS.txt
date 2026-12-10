@@ -1,0 +1,4 @@
+Node syntax checks: 12/12 top-level JS files passed.
+POM XML well-formed.
+Repair message keys: 133; same set in all 3 bundles, all literal repair keys used in templates present.
+No Spring/Thymeleaf rendering or SQL Server execution performed.

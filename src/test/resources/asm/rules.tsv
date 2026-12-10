@@ -1,0 +1,69 @@
+ID	Operation	Data	Expected
+UT-001	password	<NULL>	false
+UT-002	password		false
+UT-003	password	        	false
+UT-004	password	aaaaaaa	false
+UT-005	password	aaaaaaaa	true
+UT-006	password	aaaaaaaaa	true
+UT-007	password	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	true
+UT-008	password	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	true
+UT-009	password	aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	false
+UT-010	password	éééééééééééééééééééééééééééééééééééé	true
+UT-011	password	ééééééééééééééééééééééééééééééééééééé	false
+UT-012	password	密密密密密密密密密密密密密密密密密密密密密密密密	true
+UT-013	password	密密密密密密密密密密密密密密密密密密密密密密密密密	false
+UT-014	password	Abc123!@	true
+UT-015	name	Nguyễn Văn An	true
+UT-016	name	Jean-Luc O’Neil	true
+UT-017	name	An2	false
+UT-018	name	123	false
+UT-019	name		false
+UT-020	name	A@B	false
+UT-021	name	  Nguyễn   Văn An  	true
+UT-022	name	-An	false
+UT-023	name	An-	false
+UT-024	normalizeName	  Nguyễn   Văn An  	Nguyễn Văn An
+UT-025	normalizeName	Nguyễn	Nguyễn
+UT-026	email	An@Example.COM	true
+UT-027	email	an+qa@example.test	true
+UT-028	email	a.b@example.co.uk	true
+UT-029	email	a@localhost	false
+UT-030	email	a@@example.test	false
+UT-031	email	@example.test	false
+UT-032	email	a@-example.test	false
+UT-033	email	a@example.c	false
+UT-034	email	a@example.co	true
+UT-035	email	a@ex ample.test	false
+UT-036	email		false
+UT-037	normalizeEmail	  An@EXAMPLE.TEST  	an@example.test
+UT-038	phone	0912345678	true
+UT-039	phone	0312345678	true
+UT-040	phone	0512345678	true
+UT-041	phone	0712345678	true
+UT-042	phone	0812345678	true
+UT-043	phone	+84912345678	true
+UT-044	phone	091234567	false
+UT-045	phone	09123456789	false
+UT-046	phone	0212345678	false
+UT-047	phone	09123456a8	false
+UT-048	phone	09 12345678	false
+UT-049	phone		false
+UT-050	localPhone	+84912345678	0912345678
+UT-051	localPhone	0912345678	0912345678
+UT-052	slot	09:00,10:00,10:00,11:00	false
+UT-053	slot	09:00,10:00,08:00,09:00	false
+UT-054	slot	09:00,10:00,09:59,11:00	true
+UT-055	slot	09:00,10:00,10:01,11:00	false
+UT-056	slot	09:00,10:00,09:00,10:00	true
+UT-057	slot	09:00,11:00,09:30,10:00	true
+UT-058	slot	09:30,10:00,09:00,11:00	true
+UT-059	slot	09:00,09:00,10:00,11:00	IllegalArgumentException
+UT-060	slot	10:00,09:00,10:00,11:00	IllegalArgumentException
+UT-061	combo	18:59,100000	10|90000
+UT-062	combo	19:00,100000	20|80000
+UT-063	combo	19:01,100000	20|80000
+UT-064	combo	21:59,100000	20|80000
+UT-065	combo	22:00,100000	10|90000
+UT-066	combo	22:01,100000	10|90000
+UT-067	combo	12:00,5	10|5
+UT-068	combo	20:00,0	20|0

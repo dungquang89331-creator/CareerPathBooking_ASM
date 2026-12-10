@@ -1,0 +1,98 @@
+{
+  "default": {
+    "title": "CareerPath Future Pulse",
+    "art": "images/music/future-pulse.svg",
+    "visualizer": "bars",
+    "focusTrack": "future-horizon",
+    "tracks": [
+      {
+        "id": "future-horizon",
+        "title": "Future Horizon",
+        "artist": "CareerPath Soundscape",
+        "bpm": 94,
+        "duration": 85,
+        "src": "audio/default/future-horizon.mp3"
+      },
+      {
+        "id": "neon-journey",
+        "title": "Neon Journey",
+        "artist": "CareerPath Soundscape",
+        "bpm": 105,
+        "duration": 76,
+        "src": "audio/default/neon-journey.mp3"
+      },
+      {
+        "id": "digital-awakening",
+        "title": "Digital Awakening",
+        "artist": "CareerPath Soundscape",
+        "bpm": 100,
+        "duration": 80,
+        "src": "audio/default/digital-awakening.mp3"
+      }
+    ]
+  },
+  "elegant": {
+    "title": "CareerPath Dreamscape",
+    "art": "images/music/dreamscape.svg",
+    "visualizer": "aurora",
+    "focusTrack": "ocean-dreams",
+    "tracks": [
+      {
+        "id": "morning-clouds",
+        "title": "Morning Clouds",
+        "artist": "CareerPath Soundscape",
+        "bpm": 70,
+        "duration": 99,
+        "src": "audio/elegant/morning-clouds.mp3"
+      },
+      {
+        "id": "ocean-dreams",
+        "title": "Ocean Dreams",
+        "artist": "CareerPath Soundscape",
+        "bpm": 65,
+        "duration": 106,
+        "src": "audio/elegant/ocean-dreams.mp3"
+      },
+      {
+        "id": "peaceful-aurora",
+        "title": "Peaceful Aurora",
+        "artist": "CareerPath Soundscape",
+        "bpm": 77,
+        "duration": 90,
+        "src": "audio/elegant/peaceful-aurora.mp3"
+      }
+    ]
+  },
+  "premium": {
+    "title": "CareerPath Golden Horizon",
+    "art": "images/music/golden-horizon.svg",
+    "visualizer": "gold",
+    "focusTrack": "endless-horizon",
+    "tracks": [
+      {
+        "id": "golden-ambition",
+        "title": "Golden Ambition",
+        "artist": "CareerPath Soundscape",
+        "bpm": 92,
+        "duration": 86,
+        "src": "audio/premium/golden-ambition.mp3"
+      },
+      {
+        "id": "luxury-skyline",
+        "title": "Luxury Skyline",
+        "artist": "CareerPath Soundscape",
+        "bpm": 104,
+        "duration": 77,
+        "src": "audio/premium/luxury-skyline.mp3"
+      },
+      {
+        "id": "endless-horizon",
+        "title": "Endless Horizon",
+        "artist": "CareerPath Soundscape",
+        "bpm": 81,
+        "duration": 98,
+        "src": "audio/premium/endless-horizon.mp3"
+      }
+    ]
+  }
+}

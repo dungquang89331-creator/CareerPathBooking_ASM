@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments/layout :: head('Xác nhận đặt lịch')}"></head>
+  <body class="booking-flow">
+    <div th:replace="~{fragments/layout :: nav}"></div>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <main class="container main-view booking-view">
+      <header class="page-head booking-head">
+        <div>
+          <h1>Xác nhận lịch tư vấn</h1>
+          <p>Kiểm tra lịch hẹn và thông tin liên hệ trước khi đặt.</p></div>
+        <ol th:replace="~{fragments/layout :: bookingSteps(2)}"></ol>
+      </header>
+      <div class="checkout-layout">
+        <form class="form-card" method="post" th:action="@{/booking/checkout}" th:object="${form}" enctype="multipart/form-data">
+          <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+          <h2>Thông tin liên hệ</h2>
+          <div class="form-row">
+            <label>Họ và tên <b>*</b>
+              <input th:field="*{fullName}" placeholder="Họ tên khách hàng" required>
+              <small class="field-error" th:errors="*{fullName}"></small>
+            </label>
+            <label>Email <b>*</b>
+              <input type="email" th:field="*{email}" placeholder="name@example.com" required>
+              <small class="field-error" th:errors="*{email}"></small>
+            </label></div>
+          <label>Số điện thoại <b>*</b>
+            <input type="tel" th:field="*{phone}" placeholder="09xxxxxxxx" required>
+            <small class="field-error" th:errors="*{phone}"></small>
+          </label>
+          <label>Ghi chú (không bắt buộc)<textarea th:field="*{note}" rows="4" placeholder="Nội dung bạn muốn trao đổi với chuyên viên..."></textarea>
+            <small class="field-error" th:errors="*{note}"></small>
+          </label>
+          <label>Tài liệu đính kèm (tùy chọn)<input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp">
+            <small>PDF/JPEG/PNG/WebP · Tối đa 5 MB.</small>
+          </label>
+          <div class="notice">Để đổi chuyên viên hoặc thời gian, chọn “Chỉnh sửa giỏ” trong phần lịch đã chọn.</div>
+          <label th:if="${total.signum()>0}">Thanh toán
+            <select class="wrap-select" th:field="*{paymentMethod}">
+              <option value="DESK">Tiền mặt tại quầy</option>
+              <option value="QR">Chuyển khoản VietQR sau khi đặt lịch</option>
+              <option value="CARD">Thanh toán thẻ tại quầy</option>
+            </select>
+            <small>Với VietQR, mã và nội dung chuyển khoản sẽ hiện sau khi đặt thành công.</small>
+            <small th:errors="*{paymentMethod}"></small>
+          </label>
+          <p th:if="${total.signum()==0}">Miễn phí · Không cần thanh toán.</p>
+          <input type="hidden" name="quote" th:value="${quote}">
+          <button class="btn btn-primary btn-large btn-full" type="submit" th:disabled="${!canConfirm}">✓ Xác nhận đặt lịch</button>
+        </form>
+        <aside class="order-summary">
+          <h2>Lịch bạn đã chọn</h2>
+          <div class="checkout-item" th:each="row:${rows}">
+            <h3 th:if="${row.pkg == null}" class="field-error">Gói đã ngừng cung cấp</h3>
+            <h3 th:if="${row.pkg != null}" th:text="${row.pkg.name}">Gói</h3>
+            <th:block th:each="expert : ${row.consultants}">
+              <p th:if="${expert.id == row.item.consultantId}" th:text="${expert.fullName}"></p>
+            </th:block>
+            <p th:if="${row.item.preferredDate != null and row.item.preferredTime != null}"
+            th:text="|${#temporals.format(row.item.preferredDate,'dd/MM/yyyy')} · ${row.item.preferredTime}|">Ngày giờ</p>
+            <p th:if="${row.pkg != null}" th:text="${#numbers.formatInteger(row.price,1,'POINT')}+' ₫'">Giá</p>
+            <span class="field-error" th:if="${row.item.consultantId==null or row.item.preferredDate==null or row.item.preferredTime==null}">Chưa chọn đủ chuyên viên/ngày/giờ</span></div>
+          <p class="cp-saving" th:if="${currentRole=='CONSULTANT'}">Quyền lợi chuyên viên · Miễn phí toàn bộ buổi tư vấn.</p>
+          <p class="cp-saving" th:if="${currentRole!='CONSULTANT' and !rows.isEmpty() and rows[0].discount>0}" th:text="|Đã giảm ${rows[0].discount}% cho combo. Giá được kiểm tra lại khi xác nhận.|"></p>
+          <div class="summary-line total">
+            <span>Tạm tính</span>
+            <strong th:text="${#numbers.formatInteger(total,1,'POINT')}+' ₫'">Tổng</strong></div>
+          <a th:href="@{/cart/index}" class="btn btn-outline btn-full">← Chỉnh sửa giỏ</a>
+        </aside></div>
+    </main>
+    <div th:replace="~{fragments/layout :: footer}"></div>
+  </body>
+</html>
