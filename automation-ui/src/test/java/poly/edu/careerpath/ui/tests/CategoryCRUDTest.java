@@ -33,7 +33,7 @@ public class CategoryCRUDTest extends BaseTest {
             assertEquals(page.name(id), "QA " + id);
             screenshot("UI-012-create-read");
             page.list();
-            assertEquals(page.name(id), "Qi " + id);
+            assertEquals(page.name(id), "QA " + id);
             // UPDATE
             assertTrue(page.idReadOnly(id));
             page.rename(id, "Updated " + id);
