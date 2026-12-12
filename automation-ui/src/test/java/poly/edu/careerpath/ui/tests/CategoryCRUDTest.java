@@ -19,7 +19,7 @@ public class CategoryCRUDTest extends BaseTest {
         return page;
     }
 
-    @Test(groups = {"crud"}, description = "UI-012: Create Read Update Delete")
+    @Test(groups = {"crud"}, description = "UI-012: Create Read Update Delete ")
     public void categoryLifecycle() {
         allowWrites();
         CategoryPage page = admin();
