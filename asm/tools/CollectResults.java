@@ -49,18 +49,49 @@ public class CollectResults {
         for(var r:rows(p))if(r.length>=4&&r[0].startsWith("UT-"))set(r[0],new Result(r[3],safe(r[2]),relative(p)));
     }
     static String simple(String cls){return cls.substring(cls.lastIndexOf('.')+1);}
-    static String findId(Element e,String prefix){
-        String cls=simple(e.getAttribute("classname")),name=e.getAttribute("name");
-        if(ID.matcher(name).matches()){
-            Link l=links.get(name);if(l!=null&&l.cls().equals(cls)&&name.startsWith(prefix))return name;
+    static String findId(Element e, String prefix) {
+        String cls = simple(e.getAttribute("classname"));
+        String name = e.getAttribute("name").strip();
+
+        var matcher = ID.matcher(name);
+
+        while (matcher.find()) {
+            String id = matcher.group();
+            Link link = links.get(id);
+
+            if (link != null
+                    && link.cls().equals(cls)
+                    && id.startsWith(prefix)) {
+                return id;
+            }
         }
-        if(prefix.equals("UT-")&&cls.equals("AsmBusinessRulesTest")) {
-            var m=INDEX.matcher(name);
-            if(m.matches())return String.format("UT-%03d",Integer.parseInt(m.group(1)));
+
+        if (prefix.equals("UT-")
+                && cls.equals("AsmBusinessRulesTest")) {
+
+            var m = INDEX.matcher(name);
+
+            if (m.matches()) {
+                String id = String.format(
+                        "UT-%03d",
+                        Integer.parseInt(m.group(1))
+                );
+
+                return links.containsKey(id) ? id : null;
+            }
+
             return null;
         }
-        for(var l:links.values())if(l.id().startsWith(prefix)&&l.cls().equals(cls)&&
-                (name.equals(l.method())||name.equals(l.method()+"()")))return l.id();
+
+        for (var link : links.values()) {
+            if (link.id().startsWith(prefix)
+                    && link.cls().equals(cls)
+                    && (name.equals(link.method())
+                    || name.equals(link.method() + "()"))) {
+                return link.id();
+            }
+        }
+
         return null;
     }
     static int[] readXml(Path dir,boolean ui)throws Exception {
