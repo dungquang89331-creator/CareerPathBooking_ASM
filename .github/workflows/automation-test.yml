@@ -2,7 +2,7 @@ name: CareerPathBooking_ASM
 on:
   push:
     branches: [ master ]
-    pull_request:
+  pull_request:
       branches: [ master ]
   workflow_dispatch:
     inputs:
