@@ -24,7 +24,7 @@ jobs:
     env:
       DB_URL: 'jdbc:sqlserver://127.0.0.1:1433;databaseName=CareerPathBooking_ASM_TEST;encrypt=true;trustServerCertificate=true'
       DB_USER: sa
-      DB_PASSWORD: '1234'
+      DB_PASSWORD: 'CareerPathTest@2026'
       SPRING_PROFILES_ACTIVE: local-demo
       RUN_SQL_INTEGRATION_TEST: 'true'
       MAIL_ENABLED: 'false'
@@ -60,17 +60,48 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker run -d --name cp-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD="$DB_PASSWORD" -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+
+          docker run -d \
+            --name cp-sql \
+            -e ACCEPT_EULA=Y \
+            -e MSSQL_PID=Developer \
+            -e MSSQL_SA_PASSWORD="$DB_PASSWORD" \
+            -p 127.0.0.1:1433:1433 \
+            mcr.microsoft.com/mssql/server:2022-latest
+
           SQLCMD=''
+          READY=false
+
           for i in $(seq 1 60); do
             SQLCMD=$(docker exec cp-sql sh -c 'if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then echo /opt/mssql-tools18/bin/sqlcmd; elif [ -x /opt/mssql-tools/bin/sqlcmd ]; then echo /opt/mssql-tools/bin/sqlcmd; fi' 2>/dev/null || true)
-            if [ -n "$SQLCMD" ] && docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
+
+            if [ -n "$SQLCMD" ] && docker exec \
+              -e SQLCMDPASSWORD="$DB_PASSWORD" \
+              cp-sql "$SQLCMD" \
+              -S localhost -U sa -C -b -l 3 \
+              -Q 'SELECT 1' >/dev/null 2>&1; then
+              READY=true
+              echo "SQL Server is ready"
+              break
+            fi
+
+            echo "Waiting for SQL Server: $i/60"
             sleep 3
           done
-          test -n "$SQLCMD"
-          docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -Q 'SELECT 1'
+
+          if [ "$READY" != true ]; then
+            echo "SQL Server startup failed"
+            docker logs cp-sql || true
+            exit 1
+          fi
+
           docker cp CareerPathBooking_ASM_TEST.sql cp-sql:/tmp/base.sql
-          docker exec -e SQLCMDPASSWORD="$DB_PASSWORD" cp-sql "$SQLCMD" -S localhost -U sa -C -b -f 65001 -i /tmp/base.sql 2>&1 | tee ci-logs/sql-base.log
+
+          docker exec \
+            -e SQLCMDPASSWORD="$DB_PASSWORD" \
+            cp-sql "$SQLCMD" \
+            -S localhost -U sa -C -b -f 65001 \
+            -i /tmp/base.sql 2>&1 | tee ci-logs/sql-base.log
       - name: All JUnit unit MVC and SQL integration tests
         id: junit
         continue-on-error: true
