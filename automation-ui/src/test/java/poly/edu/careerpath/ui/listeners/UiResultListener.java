@@ -14,6 +14,13 @@ public final class UiResultListener implements ITestListener {
         if(description==null || !description.startsWith("UI-")) return;
         String id=description.split(":",2)[0];
         String actual=status.equals("PASS")?"All Selenium assertions passed":status.equals("NOT RUN")?"Test skipped (check configuration and report)":"Assertion or WebDriver failure (see TestNG report)";
+        if (result.getThrowable() != null && !status.equals("PASS")) {
+            Throwable failure = result.getThrowable();
+            String location = Arrays.stream(failure.getStackTrace())
+                    .filter(frame -> frame.getClassName().startsWith("poly.edu.careerpath.ui."))
+                    .findFirst().map(StackTraceElement::toString).orElse("see TestNG report");
+            actual = failure.getClass().getSimpleName() + " at " + location + "; see TestNG report";
+        }
         rows.put(id,id+"\t"+result.getMethod().getMethodName()+"\t"+status+"\t"+actual);
     }
     @Override public void onTestSuccess(ITestResult r){record(r,"PASS");}

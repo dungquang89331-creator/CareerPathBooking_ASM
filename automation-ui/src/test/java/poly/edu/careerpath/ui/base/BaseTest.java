@@ -12,6 +12,7 @@ import poly.edu.careerpath.ui.utils.ConfigUtil;
 import poly.edu.careerpath.ui.utils.DriverFactory;
 import poly.edu.careerpath.ui.utils.ScreenshotUtil;
 import poly.edu.careerpath.ui.utils.TestData;
+import poly.edu.careerpath.ui.utils.TestPaths;
 import poly.edu.careerpath.ui.utils.WebsiteReady;
 
 import java.net.URI;
@@ -27,6 +28,7 @@ public abstract class BaseTest {
     @BeforeSuite(alwaysRun = true)
     public void waitForWebsite() {
         readyBase = null;
+        TestPaths.prepareRun();
         String url = ConfigUtil.baseUrl();
         WebsiteReady.await(url, ConfigUtil.startupTimeoutSeconds());
         readyBase = url;

@@ -15,7 +15,7 @@ public class CategoryPage extends BasePage {
     }
     public void create(String id, String name, boolean bypass) {
         list();
-        click(By.cssSelector("a[href='/admin/category/create']"));
+        activate(By.cssSelector("a[href='/admin/category/create']"));
         awaitPath("/admin/category/create");
         fill(By.name("id"), id); fill(By.name("name"), name);
         if (bypass) serverValidation(By.cssSelector("form[action='/admin/category/save']"));
@@ -23,7 +23,7 @@ public class CategoryPage extends BasePage {
     }
     private void edit(String id) {
         list();
-        click(By.cssSelector("a[href='/admin/category/edit/" + safeId(id) + "']"));
+        activate(By.cssSelector("a[href='/admin/category/edit/" + safeId(id) + "']"));
         awaitPath("/admin/category/edit/" + id);
     }
     public boolean idReadOnly(String id) {
@@ -31,7 +31,10 @@ public class CategoryPage extends BasePage {
         return Boolean.parseBoolean(wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("id"))).getDomProperty("readOnly"));
     }
     public void rename(String id, String name) { edit(id); fill(By.name("name"), name); save(); }
-    private void save() { click(By.cssSelector("form[action='/admin/category/save'] button[type='submit']")); }
+    private void save() {
+        submitAndWait(By.cssSelector("form[action='/admin/category/save']"),
+                By.cssSelector("form[action='/admin/category/save'] button[type='submit']"));
+    }
     private String safeId(String id) {
         if (!id.matches("[A-Za-z0-9_]+")) throw new IllegalArgumentException("Invalid test ID");
         return id;
@@ -50,7 +53,12 @@ public class CategoryPage extends BasePage {
     }
     public void delete(String id, boolean accept) {
         WebElement oldRow = wait.until(ExpectedConditions.visibilityOfElementLocated(row(id)));
-        oldRow.findElement(By.cssSelector("form button[type='submit']")).click();
+        try {
+            oldRow.findElement(By.cssSelector("form button[type='submit']")).sendKeys(Keys.ENTER);
+        } catch (UnhandledAlertException pendingConfirm) {
+            // WebDriver may report the expected modal before returning from Enter.
+            // The following explicit alert wait still has to succeed.
+        }
         Alert alert = wait.until(ExpectedConditions.alertIsPresent());
         ConfigUtil.demoPause();
         if (accept) {

@@ -13,6 +13,6 @@ public final class TestData {
         return System.getenv().getOrDefault("UI_" + role.toUpperCase(Locale.ROOT) + "_PASSWORD", "123456");
     }
     public static String uniqueId() {
-        return "qa_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        return "qa_" + UUID.randomUUID().toString().replace("-", "").substring(0, 17);
     }
 }

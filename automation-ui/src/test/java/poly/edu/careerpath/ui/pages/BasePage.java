@@ -24,12 +24,34 @@ public class BasePage {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
         element.clear();
         if (!value.isEmpty()) element.sendKeys(value);
+        // Detect lost or incomplete input before submitting a real form.
+        wait.until(d -> value.equals(d.findElement(by).getDomProperty("value")));
         ConfigUtil.demoPause();
     }
     protected void click(By by) {
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(by));
         element.click();
         ConfigUtil.demoPause();
+    }
+    // Keyboard activation is a real browser interaction and is not affected by
+    // floating widgets or pointerenter/pointerleave on the navigation menu.
+    protected void activate(By by) {
+        wait.until(ExpectedConditions.elementToBeClickable(by)).sendKeys(Keys.ENTER);
+        ConfigUtil.demoPause();
+    }
+    protected void submitAndWait(By form, By submitButton) {
+        WebElement original = wait.until(ExpectedConditions.presenceOfElementLocated(form));
+        // For valid-input cases, report the invalid field instead of silently
+        // timing out. Only explicit server-validation tests use noValidate.
+        String invalid = String.valueOf(((JavascriptExecutor) driver).executeScript(
+                "return arguments[0].noValidate ? '' : Array.from(arguments[0].elements)"
+                + ".filter(e => e.willValidate && !e.validity.valid).map(e => e.name).join(', ')", original));
+        if (!invalid.isBlank()) throw new IllegalStateException("Native validation blocked form fields: " + invalid);
+        activate(submitButton);
+        // A negative test can return the same URL. Wait for a new document,
+        // not just the old path, so an old flash/error cannot satisfy a test.
+        wait.until(ExpectedConditions.stalenessOf(original));
+        wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
     }
     public void awaitPath(String path) {
         wait.until(d -> URI.create(d.getCurrentUrl()).getPath().equals(path));

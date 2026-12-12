@@ -25,6 +25,8 @@ public class CategoryCRUDTest extends BaseTest {
         CategoryPage page = admin();
         String id = unique();
         assertFalse(page.exists(id), "Test category ID must be unique");
+        System.out.println("[UI-012] Test category: " + id);
+        Throwable originalFailure = null;
         try {
             // CREATE and READ
             page.create(id, "QA " + id, false);
@@ -50,12 +52,28 @@ public class CategoryCRUDTest extends BaseTest {
             assertFalse(page.exists(id));
             screenshot("UI-012-delete");
         } catch (RuntimeException | AssertionError error) {
+            originalFailure = error;
             screenshot("UI-012-failure-before-cleanup");
             throw error;
         } finally {
             // Never delete arbitrary data. Clean only the ID generated for this run.
-            try { page.list(); if (page.exists(id)) page.delete(id, true); }
-            catch (RuntimeException cleanup) { System.err.println("Cleanup required for " + id + ": " + cleanup.getMessage()); }
+            try {
+                page.list();
+                if (page.exists(id)) {
+                    String name = page.name(id);
+                    if (!name.equals("QA " + id) && !name.equals("Updated " + id)) {
+                        throw new IllegalStateException("Refusing cleanup of an unrelated category: " + id);
+                    }
+                    page.delete(id, true);
+                    page.success();
+                    page.list();
+                    assertFalse(page.exists(id), "Test category must be removed after cleanup");
+                }
+            } catch (RuntimeException | AssertionError cleanup) {
+                System.err.println("[UI-012] Cleanup required for " + id);
+                if (originalFailure != null) originalFailure.addSuppressed(cleanup);
+                else throw cleanup;
+            }
         }
     }
 

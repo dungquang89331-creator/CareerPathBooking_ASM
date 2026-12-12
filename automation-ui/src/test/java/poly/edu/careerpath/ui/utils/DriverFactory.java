@@ -16,7 +16,7 @@ public final class DriverFactory {
         options.setPageLoadStrategy(PageLoadStrategy.EAGER);
         options.setUnhandledPromptBehaviour(UnexpectedAlertBehaviour.IGNORE);
         // Tests only use loopback URLs. Bypass the machine's HTTP proxy.
-        options.addArguments("--no-proxy-server", "--disable-dev-shm-usage");
+        options.addArguments("--no-proxy-server", "--disable-dev-shm-usage", "--force-prefers-reduced-motion");
         if (ConfigUtil.headless()) {
             options.addArguments("--headless=new", "--window-size=1440,1000");
         } else {

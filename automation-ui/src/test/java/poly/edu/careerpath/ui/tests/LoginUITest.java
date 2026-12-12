@@ -54,16 +54,28 @@ public class LoginUITest extends BaseTest {
         assertFalse(driver.findElements(By.cssSelector("main form input[name='keyword']")).isEmpty());
     }
 
-    @Test(groups={"auth"},description="UI-017")
-    public void logout(){
-        LoginPage p=new LoginPage(driver,base);
-        p.login(user("student"),password("student"),false);
+    @Test(groups = {"auth"}, description = "UI-017")
+    public void logout() {
+        LoginPage p = new LoginPage(driver, base);
+
+        System.out.println("Buoc 1: Dang nhap");
+        p.login(user("student"), password("student"), false);
         p.awaitPath("/home/index");
+
+        System.out.println("Buoc 2: Mo trang ho so");
         p.open("/account/profile");
         p.awaitPath("/account/profile");
+
+        System.out.println("Buoc 3: Thuc hien dang xuat");
         p.logout();
+
+        System.out.println("Buoc 4: Kiem tra chuyen huong");
         p.awaitPath("/auth/login");
+
+        System.out.println("Buoc 5: Truy cap lai ho so");
         p.open("/account/profile");
         p.awaitPath("/auth/login");
+
+        System.out.println("UI-017: PASS");
     }
 }

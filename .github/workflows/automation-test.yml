@@ -3,7 +3,7 @@ on:
   push:
     branches: [ master ]
   pull_request:
-      branches: [ master ]
+    branches: [ master ]
   workflow_dispatch:
     inputs:
       suite:
@@ -21,10 +21,12 @@ jobs:
   assignment-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
     env:
       DB_URL: 'jdbc:sqlserver://127.0.0.1:1433;databaseName=CareerPathBooking_ASM_TEST;encrypt=true;trustServerCertificate=true'
       DB_USER: sa
-      DB_PASSWORD: 'CareerPathTest@2026'
       SPRING_PROFILES_ACTIVE: local-demo
       RUN_SQL_INTEGRATION_TEST: 'true'
       MAIL_ENABLED: 'false'
@@ -43,6 +45,11 @@ jobs:
           cache-dependency-path: '**/pom.xml'
       - name: Prepare result directories
         run: mkdir -p ci-logs/rulechecks ci-logs/junit ci-logs/smoke ci-logs/testng
+      - name: Generate isolated SQL test password
+        run: |
+          password="Aa1!$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "DB_PASSWORD=$password" >> "$GITHUB_ENV"
       - name: Run standalone business rule checks
         id: rules
         continue-on-error: true
@@ -95,6 +102,8 @@ jobs:
             exit 1
           fi
 
+          # The container is new for every hosted runner/job. No host database or
+          # persistent volume is mounted, and the SQL seed must succeed.
           docker cp CareerPathBooking_ASM_TEST.sql cp-sql:/tmp/base.sql
 
           docker exec \
@@ -218,10 +227,11 @@ jobs:
           FULL_RESULT: ${{ steps.full.outcome }}
           REQUESTED_SUITE: ${{ inputs.suite || 'full' }}
         run: |
+          printf 'RULES=%s SQL=%s JUNIT=%s WEB=%s SMOKE=%s FULL=%s\n' "$RULES_RESULT" "$SQL_RESULT" "$JUNIT_RESULT" "$WEB_RESULT" "$SMOKE_RESULT" "$FULL_RESULT"
           if [ "$RULES_RESULT" != success ] || [ "$SQL_RESULT" != success ] || [ "$JUNIT_RESULT" != success ] || [ "$WEB_RESULT" != success ] || [ "$SMOKE_RESULT" != success ]; then exit 1; fi
           if [ "$REQUESTED_SUITE" != smoke ]; then test "$FULL_RESULT" = success; fi
       - name: Stop test services
         if: always()
         run: |
           if [ -f ci-logs/server.pid ]; then kill "$(cat ci-logs/server.pid)" || true; fi
-          docker rm -f cp-sql || true
+          docker rm -f -v cp-sql || true

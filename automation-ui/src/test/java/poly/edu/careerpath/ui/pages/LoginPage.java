@@ -1,95 +1,93 @@
 package poly.edu.careerpath.ui.pages;
+import org.openqa.selenium.interactions.Actions;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage {
+    private static final By FORM = By.cssSelector("form[action='/auth/login']");
+    private static final By PROFILE = By.cssSelector("details.cp-profile");
+    private static final By SUMMARY = By.cssSelector("details.cp-profile summary");
+    private static final By LOGOUT_FORM = By.cssSelector("details.cp-profile form[action='/auth/logout']");
+    private static final By LOGOUT_BUTTON = By.cssSelector("details.cp-profile form[action='/auth/logout'] button[type='submit']");
 
-    private final By form =
-            By.cssSelector("form[action='/auth/login']");
+    public LoginPage(WebDriver driver, String base) { super(driver, base); }
 
-    public LoginPage(WebDriver d, String base) {
-        super(d, base);
-    }
-
-    public void login(String username, String password,
-                      boolean bypass) {
-
+    public void login(String username, String password, boolean bypass) {
         open("/auth/login");
-
         fill(By.name("username"), username);
         fill(By.name("password"), password);
-
-        if (bypass) {
-            serverValidation(form);
-        }
-
-        click(By.cssSelector(
-                "form[action='/auth/login'] button[type='submit']"
-        ));
+        if (bypass) serverValidation(FORM);
+        submitAndWait(FORM, By.cssSelector("form[action='/auth/login'] button[type='submit']"));
     }
 
     public void logout() {
 
-        By profile = By.cssSelector("details.cp-profile");
+        JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        By summary = By.cssSelector(
-                "details.cp-profile summary"
-        );
-
-        By logoutButton = By.cssSelector(
-                "details.cp-profile form[action='/auth/logout'] button[type='submit']"
-        );
-
-        // Cho trang web tai xong
         wait.until(d -> "complete".equals(
-                ((JavascriptExecutor) d)
-                        .executeScript("return document.readyState")
+                js.executeScript("return document.readyState")
         ));
 
-        WebElement menuSummary = wait.until(
-                ExpectedConditions.presenceOfElementLocated(summary)
+        WebElement summary = wait.until(
+                ExpectedConditions.presenceOfElementLocated(SUMMARY)
         );
 
         // Mo menu mobile neu can
-        if (!menuSummary.isDisplayed()) {
-            click(By.cssSelector("button[data-mobile-toggle]"));
+        if (!summary.isDisplayed()) {
+            WebElement mobile = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            By.cssSelector("button[data-mobile-toggle]")
+                    )
+            );
+
+            js.executeScript("""
+                if (arguments[0].getAttribute('aria-expanded') !== 'true') {
+                    arguments[0].click();
+                }
+                """, mobile);
         }
 
-        // Kiem tra trang thai menu ho so
-        wait.until(d -> {
-            try {
-                WebElement menu = d.findElement(profile);
-
-                WebElement header =
-                        menu.findElement(By.tagName("summary"));
-
-                if (!header.isDisplayed()) {
-                    return false;
-                }
-
-                // Chi mo menu khi dang dong
-                if (!"true".equals(menu.getDomProperty("open"))) {
-                    header.sendKeys(Keys.ENTER);
-                    return false;
-                }
-
-                WebElement button = d.findElement(logoutButton);
-
-                return button.isDisplayed() && button.isEnabled();
-
-            } catch (StaleElementReferenceException
-                     | ElementNotInteractableException
-                     | NoSuchElementException e) {
-                return false;
-            }
-        });
-
-        // Dang xuat bang thao tac ban phim
-        WebElement button = wait.until(
-                ExpectedConditions.elementToBeClickable(logoutButton)
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(SUMMARY)
         );
 
-        button.sendKeys(Keys.ENTER);
+        WebElement form = wait.until(
+                ExpectedConditions.presenceOfElementLocated(LOGOUT_FORM)
+        );
+
+        // Mo menu va nhan Logout trong cung mot lan thuc thi
+        wait.until(d -> Boolean.TRUE.equals(js.executeScript("""
+            const menu = arguments[0];
+            const summary = arguments[1];
+            const button = arguments[2];
+
+            if (!menu.open) {
+                summary.click();
+            }
+
+            const rect = button.getBoundingClientRect();
+            const style = getComputedStyle(button);
+
+            if (!menu.open || button.disabled
+                    || rect.width <= 0
+                    || rect.height <= 0
+                    || style.visibility !== 'visible') {
+                return false;
+            }
+
+            button.click();
+            return true;
+            """,
+                d.findElement(PROFILE),
+                d.findElement(SUMMARY),
+                d.findElement(LOGOUT_BUTTON)
+        )));
+
+        // Cho form cu bien mat
+        wait.until(ExpectedConditions.stalenessOf(form));
+
+        // Kiem tra da chuyen ve trang dang nhap
+        awaitPath("/auth/login");
     }
 }
